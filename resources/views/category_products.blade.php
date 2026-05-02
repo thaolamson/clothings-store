@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-    Danh mục sản phẩm - HQ Store
+    Danh mục sản phẩm - MClothing
 @endsection
 
 @section('css')

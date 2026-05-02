@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-Chính sách bảo mật - HQ Store
+Chính sách bảo mật - MClothing
 @endsection
 
 @section('css')
@@ -21,14 +21,14 @@ Chính sách bảo mật - HQ Store
                         <div class="em_post-item">
                             <div class="" style="text-align : justify; padding: 10px 10px; line-height : 30px;">
                                 <p><strong>CHÍNH SÁCH CÁ NHÂN VÀ BẢO MẬT</strong></p>
-                                <p>Khi truy cập website FunctionalFoodStore nghĩa là quý khách đồng ý chấp nhận thực hiện những mô tả trong Chính sách bảo mật thông tin. Nếu quý khách không đồng ý với các điều khoản của Chính sách bảo mật thông tin, vui lòng không sử dụng hệ thống trang web FunctionalFoodStore. Thông báo bảo mật này được đưa ra để thể hiện vai trò của chúng tôi trong vấn đề bảo mật trực tuyến và dịch vụ khách hàng. Chúng tôi xử lý thông tin của quý khách bằng tính trung thực và độ nhạy cảm, điều mà chúng tôi đã thể hiện xuyên suốt quá trình phát triển.</p>
+                                <p>Khi truy cập website MClothing nghĩa là quý khách đồng ý chấp nhận thực hiện những mô tả trong Chính sách bảo mật thông tin. Nếu quý khách không đồng ý với các điều khoản của Chính sách bảo mật thông tin, vui lòng không sử dụng hệ thống trang web FunctionalFoodStore. Thông báo bảo mật này được đưa ra để thể hiện vai trò của chúng tôi trong vấn đề bảo mật trực tuyến và dịch vụ khách hàng. Chúng tôi xử lý thông tin của quý khách bằng tính trung thực và độ nhạy cảm, điều mà chúng tôi đã thể hiện xuyên suốt quá trình phát triển.</p>
 
                                 <p><strong>1. Mục đích và phạm vi thu thập thông tin</strong></p>
-                                <p>- Việc thu thập thông tin qua website FunctionalFoodStore sẽ giúp chúng tôi:</p>
+                                <p>- Việc thu thập thông tin qua website MClothing sẽ giúp chúng tôi:</p>
                                 <p>- Nắm bắt được các nguyện vọng, mong muốn của khách hàng nhằm nâng cao dịch vụ</p>
                                 <p>- Giúp khách hàng cập nhật các chương trình khuyến mại, Giá bán…</p>
                                 <p>Hỗ trợ khách hàng khi có khiếu nại, ý kiến một cách nhanh nhất.</p>
-                                <p>FunctionalFoodStore thu thập thông tin khách hàng bao gồm:</p>
+                                <p>MClothing thu thập thông tin khách hàng bao gồm:</p>
                                 <p>- Tên:</p>
                                 <p>- Họ:</p>
                                 <p>- Điện thoại:</p>
@@ -44,15 +44,15 @@ Chính sách bảo mật - HQ Store
                                 <p>- Trong một số trường hợp cần thiết phải cung cấp thông tin khách hàng khác, như các chương trình khuyến mãi có sự tài trợ của một bên thứ ba, chúng tôi sẽ thông báo cho quý khách hàng trước khi thông tin của quý khách được chia sẻ. Quý khách có quyền quyết định xem có đồng ý chia sẻ thông tin hoặc tham gia hay không.</p>
 
                                 <p><strong>3. Thời gian lưu trữ thông tin</strong></p>
-                                <p>FunctionalFoodStore sẽ lưu trữ các Thông tin cá nhân do Khách hàng cung cấp trên các hệ thống nội bộ của chúng tôi trong quá trình cung cấp dịch vụ cho Khách hàng hoặc cho đến khi hoàn thành mục đích thu thập hoặc khi Khách hàng có yêu cầu hủy các thông tin đã cung cấp.</p>
+                                <p>MClothing sẽ lưu trữ các Thông tin cá nhân do Khách hàng cung cấp trên các hệ thống nội bộ của chúng tôi trong quá trình cung cấp dịch vụ cho Khách hàng hoặc cho đến khi hoàn thành mục đích thu thập hoặc khi Khách hàng có yêu cầu hủy các thông tin đã cung cấp.</p>
 
                                 <p><strong>4. Phương tiện và công cụ để người dùng tiếp cận và chỉnh sửa dữ liệu cá nhân của mình.</strong></p>
-                                <p>Khách hàng có thể thực hiện các quyền trên bằng cách tự truy cập vào website hoặc liên hệ với chúng tôi qua email hoặc địa chỉ liên lạc được công bố trên website của FunctionalFoodStore.vn</p>
+                                <p>Khách hàng có thể thực hiện các quyền trên bằng cách tự truy cập vào website hoặc liên hệ với chúng tôi qua email hoặc địa chỉ liên lạc được công bố trên website của MClothing.vn</p>
 
                                 <p><strong>5. Cam kết bảo mật thông tin cá nhân khách hàng</strong></p>
                                 <p>Chúng tôi cam kết bảo đảm an toàn thông tin cho quý khách hàng khi đăng ký thông tin cá nhân với công ty chúng tôi. Chúng tôi cam kết không trao đổi mua bán thông tin khách hàng vì mục đích thương mại. Mọi sự chia sẻ và sử dụng thông tin khách hàng chúng tôi cam kết thực hiện theo chính sách bảo mật của công ty. Chúng tôi cam kết sẽ khiến quý khách cảm thấy tin tưởng và hài lòng về bảo mật thông tin cá nhân khi tham gia và sử dụng những dịch vụ của công ty chúng tôi.</p>
                                 <p>- Để bảo mật thông tin của khách hàng tốt nhất, chúng tôi khuyến cáo quý khách hạn chế truy cập tài khoản bằng đăng nhập tự động, chú ý chế độ sao lưu password và đảm bảo đăng xuất khỏi tài khoản khi sử dụng máy tính chung để đăng nhập tài khoản trên website của chúng tôi. Chúng tôi sẽ không chịu trách nhiệm khi những thông tin cá nhân của quý khách bị rò rỉ vì những lý do trên.</p>
-                                <p>- Chính sách bảo mật chỉ áp dụng những thông tin quý khách hàng đăng ký trên website chính thức FunctionalFoodStore.vn của công ty chúng tôi. Mọi thông tin quý khách đăng ký tại những wedsite hoặc những địa chỉ khác đều không thuộc phạm vi hiệu lực của Chính sách Bảo mật thông tin này.</p>
+                                <p>- Chính sách bảo mật chỉ áp dụng những thông tin quý khách hàng đăng ký trên website chính thức MClothing.vn của công ty chúng tôi. Mọi thông tin quý khách đăng ký tại những wedsite hoặc những địa chỉ khác đều không thuộc phạm vi hiệu lực của Chính sách Bảo mật thông tin này.</p>
                             </div>
                         </div>
                     </div><!-- /.em-col-main -->

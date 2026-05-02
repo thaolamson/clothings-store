@@ -4,7 +4,7 @@
 @if(isset($product))
 {{$product->name}}
 @else
-Chi tiết sản phẩm - HQ Store
+Chi tiết sản phẩm - MClothing
 @endif
 @endsection
 
