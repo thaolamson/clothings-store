@@ -9,7 +9,7 @@ class ForgotPasswordController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | Bộ điều khiển quên mật khẩu
+    | 
     |--------------------------------------------------------------------------
     |
     | This controller is responsible for handling password reset emails and

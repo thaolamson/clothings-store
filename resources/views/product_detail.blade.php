@@ -164,6 +164,7 @@ Chi tiết sản phẩm - MClothing
                                                             </div>
 
                                                             <div class="">
+                                                                <button style="margin-bottom: 10px;" type="button" title="Yêu thích" class="button btn-wishlist btn-add-to-wishlist" data-id="{{$product->id}}"><span><span><i class="fa fa-heart"></i> Yêu thích</span></span></button>
                                                                 <button id="btnPickToCartId" data-id="{{$product->id}}" type="button" id="product-addtocart-button" class="button btn-cart btn-cart-detail btn-add-to-cart"><span><span>Thêm vào giỏ hàng</span></span>
                                                                 </button>
                                                             </div>

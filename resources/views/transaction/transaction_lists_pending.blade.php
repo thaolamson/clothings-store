@@ -1,7 +1,7 @@
 @extends('layouts.master_admin')
 
 @section('controll')
-Pending Transactions
+Đơn hàng đang chờ
 @endsection
 
 @section('content')
@@ -43,7 +43,7 @@ Pending Transactions
               </td>
               <td class="col-sm-2" style="text-align : center;">{{$value->created_at}}</td>
 
-              <td class="col-sm-2" style="text-align : center;">{{number_format(($value->amount+$value->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+              <td class="col-sm-2" style="text-align : center;">{{number_format($value->amount*1000 ,0 ,'.' ,'.')}} VND</td>
             
               <td class="col-sm-2" style="text-align : center;">
                 @if($value->status == 0)

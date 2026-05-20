@@ -65,7 +65,7 @@
     <!-- Fashion CSS -->
     <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/style_fashion.css')}}" />
     <!-- Fashion CSS -->
-    <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/color.css')}}" />
+    <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/color.css')}}?v=1.1" />
 
     <!--Search CSS -->
     <link rel="stylesheet" type="text/css" href="{{asset('home/css/searching-v1.css')}}" media="all" />
@@ -203,6 +203,11 @@
                                                     <li class="first col-xs-8">
                                                         <a class="fa fa-user" href="{{ url('/my_account/'.Auth::user()->id) }}">
                                                             <span>{{Auth::user()->name}}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="col-xs-8">
+                                                        <a class='fa fa-heart' href="{{ url('/wishlist') }}">
+                                                            <span>Yêu thích</span>
                                                         </a>
                                                     </li>
                                                     <li class="col-xs-8">
@@ -380,6 +385,9 @@
                                                             </li>
                                                             <li style="margin-top : 15px;">
                                                                 <a href="{{ url('/transaction/history/'.Auth::user()->id) }}" id="link-transaction-history"><i class="fa fa-shopping-cart"></i> Lịch sử đặt hàng</a>
+                                                            </li>
+                                                            <li style="margin-top : 15px;">
+                                                                <a href="{{ url('/wishlist') }}" id="link-wishlist"><i class="fa fa-heart"></i> Sản phẩm yêu thích</a>
                                                             </li>
                                                             <li style="margin-top : 15px;">
                                                                 <a href="{{ url('/change/password') }}" id="link-change-password"><i class="fa fa-recycle"></i> Đổi mật khẩu</a>
@@ -560,8 +568,9 @@
                                                             <span>Các câu hỏi thường gặp</span>
                                                         </a>
                                                     </li>
+                                                    
                                                     <li class="em-links-item">
-                                                        <a href="#">
+                                                        <a href="{{url('/phuong-thuc-van-chuyen')}}">
                                                             <span>Phương thức vận chuyển</span>
                                                         </a>
                                                     </li>
@@ -576,7 +585,7 @@
                                                         </a>
                                                     </li>
                                                     <li class="em-links-item">
-                                                        <a href="#">
+                                                        <a href="{{url('/chinh-sach-bao-mat')}}">
                                                             <span>Chính sách bảo mật</span>
                                                         </a>
                                                     </li>
@@ -717,6 +726,8 @@
         </div><!-- /.page -->
 
     </div><!-- /.wrapper -->
+     @include('partials.zalo_chat')
+    @include('partials.phone_button')
 </body>
 
 <!-- Mirrored from htmlcooker.com/tvlgiao/everything/assets/everything/fashion/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 19 Oct 2015 02:42:17 GMT -->

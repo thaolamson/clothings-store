@@ -1,11 +1,13 @@
 @extends('layouts.master_admin')
 
 @section('controll')
-transactions List
+Danh sách đơn hàng
 @endsection
 
 @section('content')
-<!-- Main content -->
+
+<!-- Danh sách giao dịch ( phía ADMIN ) -->
+
 <section class="content">
   <div class="box box-info">
     <div class="box-header with-border">
@@ -39,7 +41,7 @@ transactions List
               <td class="col-sm-2">{{$value->name}}</td>
               <td class="col-sm-2" style="text-align: right;">{{$value->phone_number}}</td>
               <td class="col-sm-2" style="text-align: right;">{{$value->created_at}}</td>
-              <td class="col-sm-2" style="text-align: right;">{{number_format(($value->amount+$value->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+              <td class="col-sm-2" style="text-align: right;">{{number_format($value->amount*1000 ,0 ,'.' ,'.')}} VND</td>
               <td class="col-sm-2" style="text-align : center;">
                 @if($value->status == 0)
                 <span class="label label-warning">Đang chờ</span>

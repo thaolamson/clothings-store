@@ -10,6 +10,7 @@ use App\Models\Product;
 
 class CartController extends Controller
 {
+    // lấy dữ liệu thông tin giỏ hàng để trả về views 
     public function index()
     {
         $data = [];
@@ -19,6 +20,7 @@ class CartController extends Controller
         return view('shopping_cart', compact('data'));
     }
 
+    // Thêm sản phẩm vào giỏ
     public function addSpecialItem(Request $request)
     {
         $id = $request->id;
@@ -36,7 +38,7 @@ class CartController extends Controller
         }
         $cart = Session::get('cart');
 
-        // if cart is empty then this the first product
+        // Nếu giỏ hàng trống thì đây là sản phẩm đầu tiên
 
         $key = $id . "-" . $sizeId;
         if (!$cart) {
@@ -59,7 +61,7 @@ class CartController extends Controller
             return redirect()->back()->with('success', 'Sản phẩm đã được thêm vào giỏ hàng thành công!');
         }
 
-        // if cart not empty then check if this product exist then increment quantity
+        // Nếu giỏ hàng không trống thì kiểm tra xem sản phẩm này có tồn tại không, sau đó tăng số lượng.
         if (isset($cart[$key])) {
             $cart[$key]['qty'] += $qty;
             Session::put('cart', $cart);
@@ -84,6 +86,7 @@ class CartController extends Controller
         return redirect()->back()->with('success', 'Sản phẩm đã được thêm vào giỏ hàng thành công!');
     }
 
+    // thêm vào giỏ hàng
     public function addItem(Request $request)
     {
         $id = $request->id;
@@ -101,6 +104,7 @@ class CartController extends Controller
 
         $key = $id . "-" . $sizeId;
         $cart = Session::get('cart');
+        
         // if cart is empty then this the first product
         if (!$cart) {
             $cart = [
@@ -114,6 +118,7 @@ class CartController extends Controller
                     "price_sale" => $product->price_sale,
                     "size_id" => $sizeId,
                     "size_name" => $sizeName,
+                    "color_name" => $product->colorName,
                     "qty" => 1
                 ]
             ];
@@ -121,13 +126,13 @@ class CartController extends Controller
             return redirect()->back()->with('success', 'Sản phẩm đã được thêm vào giỏ hàng thành công!');
         }
 
-        // if cart not empty then check if this product exist then increment quantity
+        // Nếu giỏ hàng không trống thì kiểm tra xem sản phẩm này có tồn tại không, sau đó tăng số lượng.
         if (isset($cart[$key])) {
             $cart[$key]['qty']++;
             Session::put('cart', $cart);
         }
 
-        // if item not exist in cart then add to cart with quantity = 1
+        // Nếu sản phẩm không có trong giỏ hàng, hãy thêm vào giỏ hàng với số lượng = 1.
         $cart[$key] = [
             "id" => $product->id,
             "name" => $product->name,
@@ -138,11 +143,14 @@ class CartController extends Controller
             "price_sale" => $product->price_sale,
             "size_id" => $sizeId,
             "size_name" => $sizeName,
+            "color_name" => $product->colorName,
             "qty" => 1
         ];
         Session::put('cart', $cart);
     }
 
+
+    // xóa 1 sản phẩm
     public function remove($key)
     {
         if ($key) {
@@ -154,6 +162,7 @@ class CartController extends Controller
         }
     }
 
+    // xóa toàn bộ giỏ hàng
     public function clearCart()
     {
         if (Session::has('cart')) {
@@ -161,6 +170,7 @@ class CartController extends Controller
         }
     }
 
+    // tăng số lượng sản phẩm trong giỏ hàng
     public function increment(Request $request)
     {
         $key = $request->id;
@@ -173,6 +183,7 @@ class CartController extends Controller
         }
     }
 
+    // giảm số lượng sản phẩm trong giỏ hàng
     public function decrement(Request $request)
     {
         $key = $request->id;
@@ -190,12 +201,16 @@ class CartController extends Controller
         }
     }
 
+    // tổng số sản phẩm trong giỏ hàng
     public function getItemNumber()
     {
+        $totalQty = 0;
         if (Session::has('cart')) {
             $cart = Session::get('cart');
-            return $cart->totalProduct;
+            foreach ($cart as $item) {
+                $totalQty += (int) ($item['qty'] ?? 0);
+            }
         }
-        return 0;
+        return $totalQty;
     }
 }

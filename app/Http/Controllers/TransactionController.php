@@ -52,12 +52,24 @@ class TransactionController extends Controller
     {
         $transaction = Transaction::where('order_id', $order_id)->first();
         $order = Order::select('orders.*', 'sizes.name as sizeName', 'colors.name as colorName')
-        ->join('products', 'products.id', '=', 'orders.product_id')
-        ->join('colors', 'colors.id', '=', 'products.color_id')
-        ->join('sizes', 'sizes.id', '=', 'orders.size_id')
-        ->where('orders.order_id', $order_id)->get();
+            ->join('products', 'products.id', '=', 'orders.product_id')
+            ->join('colors', 'colors.id', '=', 'products.color_id')
+            ->join('sizes', 'sizes.id', '=', 'orders.size_id')
+            ->where('orders.order_id', $order_id)->get();
 
         return view('transaction.transaction_detail', ['transaction' => $transaction, 'order' => $order]);
+    }
+
+    public function generateInvoice($order_id)
+    {
+        $transaction = Transaction::where('order_id', $order_id)->first();
+        $order = Order::select('orders.*', 'sizes.name as sizeName', 'colors.name as colorName')
+            ->join('products', 'products.id', '=', 'orders.product_id')
+            ->join('colors', 'colors.id', '=', 'products.color_id')
+            ->join('sizes', 'sizes.id', '=', 'orders.size_id')
+            ->where('orders.order_id', $order_id)->get();
+
+        return view('transaction.invoice_print', ['transaction' => $transaction, 'order' => $order]);
     }
 
     public function update(Request $request, $id)
@@ -74,6 +86,7 @@ class TransactionController extends Controller
                     $admin_id_status_delivered = Auth::guard('admin')->user()->id;
                     $transaction->admin_id_status_delivered = $admin_id_status_delivered;
                     $transaction->status = 2;
+                    $transaction->is_pay = 1;
 
                     $products_order = DB::table('orders')
                         ->where('order_id', $transaction->order_id)
@@ -96,10 +109,10 @@ class TransactionController extends Controller
                     if ($transaction->customer_id) {
                         $customer = Customer::find($transaction->customer_id);
                         if ($customer) {
-                            $award = (int) (($transaction->amount + $transaction->score_awards) / 50);
-                            // update score_awards for customer
+                            $award = (int) (($transaction->amount + $transaction->score_awards) / 50);  // tính điểm thanh toán
+                            
                             $customer->score_awards = $customer->score_awards + $award;
-                            // update money_payment_transactions for customer
+                            
                             $customer->money_payment_transactions = $customer->money_payment_transactions + $transaction->amount;
                             $customer->save();
                         }
@@ -193,5 +206,39 @@ class TransactionController extends Controller
 		}
 		return view('admin.report_transaction', ['from_date'=> $request->from_date, 'to_date'=> $request->to_date, 'status'=> $request->status, 'transactions' => $transactions]);
     }
-    
+
+    public function getNotifications()
+    {
+        $count = Transaction::where('status', 0)->count();
+        $notifications = Transaction::where('status', 0)
+            ->orderBy('created_at', 'desc')
+            ->limit(15)
+            ->get();
+
+        $data = [];
+        foreach ($notifications as $n) {
+            $data[] = [
+                'content' => 'Đơn hàng mới từ ' . $n->name . ': + ' . number_format($n->amount * 1000, 0, ',', '.') . ' VNĐ',
+                'path' => '/admin/transaction/' . $n->order_id,
+                'created_at' => $n->created_at->format('Y-m-d H:i:s')
+            ];
+        }
+
+        return response()->json([
+            'count' => $count,
+            'notifications' => $data
+        ]);
+    }
+
+    public function refundOrder($id)
+    {
+        $transaction = Transaction::find($id);
+        if ($transaction) {
+            $transaction->is_pay = 2; // Đã hoàn tiền
+            $transaction->notes = $transaction->notes . " | Đã hoàn trả tiền cho khách hàng.";
+            $transaction->save();
+            return response()->json(['is' => 'success', 'complete' => 'Đã xác nhận hoàn tiền cho khách hàng!']);
+        }
+        return response()->json(['is' => 'unsuccess', 'uncomplete' => 'Không tìm thấy giao dịch!']);
+    }
 }

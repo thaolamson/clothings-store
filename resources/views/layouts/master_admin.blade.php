@@ -48,6 +48,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
 
   @yield('css')
+  <style>
+    .notifications-menu .dropdown-menu {
+      width: 350px !important;
+    }
+
+    .notifications-menu .menu {
+      max-height: 400px !important;
+    }
+  </style>
 </head>
 
 <body class="hold-transition skin-blue sidebar-mini">
@@ -65,7 +74,7 @@
       <nav class="navbar navbar-static-top">
         <!-- Sidebar toggle button-->
         <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-          <span class="sr-only">Toggle navigation</span>
+          <span class="sr-only">Chuyển đổi điều hướng</span>
         </a>
 
         <div class="navbar-custom-menu">
@@ -125,7 +134,7 @@
                         </h3>
                         <div class="progress xs">
                           <div class="progress-bar progress-bar-aqua" style="width: 20%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                            <span class="sr-only">20% Complete</span>
+                            <span class="sr-only">20% Hoàn thành</span>
                           </div>
                         </div>
                       </a>
@@ -139,7 +148,7 @@
                         </h3>
                         <div class="progress xs">
                           <div class="progress-bar progress-bar-green" style="width: 40%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                            <span class="sr-only">40% Complete</span>
+                            <span class="sr-only">40% Hoàn thành</span>
                           </div>
                         </div>
                       </a>
@@ -153,7 +162,7 @@
                         </h3>
                         <div class="progress xs">
                           <div class="progress-bar progress-bar-red" style="width: 60%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                            <span class="sr-only">60% Complete</span>
+                            <span class="sr-only">60% Hoàn thành</span>
                           </div>
                         </div>
                       </a>
@@ -167,7 +176,7 @@
                         </h3>
                         <div class="progress xs">
                           <div class="progress-bar progress-bar-yellow" style="width: 80%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                            <span class="sr-only">80% Complete</span>
+                            <span class="sr-only">80% Hoàn thành</span>
                           </div>
                         </div>
                       </a>
@@ -371,16 +380,16 @@
       <div class="tab-content">
         <!-- Home tab content -->
         <div class="tab-pane" id="control-sidebar-home-tab">
-          <h3 class="control-sidebar-heading">Recent Activity</h3>
+          <h3 class="control-sidebar-heading">Hoạt động gần đây</h3>
           <ul class="control-sidebar-menu">
             <li>
               <a href="javascript:void(0)">
                 <i class="menu-icon fa fa-birthday-cake bg-red"></i>
 
                 <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
+                  <h4 class="control-sidebar-subheading">Sinh nhật của Langdon</h4>
 
-                  <p>Will be 23 on April 24th</p>
+                  <p>Ngày 24 tháng 4 sẽ tròn 23 tuổi.</p>
                 </div>
               </a>
             </li>
@@ -389,7 +398,7 @@
                 <i class="menu-icon fa fa-user bg-yellow"></i>
 
                 <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
+                  <h4 class="control-sidebar-subheading">Frodo đã cập nhật hồ sơ của mình.</h4>
 
                   <p>New phone +1(800)555-1234</p>
                 </div>
@@ -400,7 +409,7 @@
                 <i class="menu-icon fa fa-envelope-o bg-light-blue"></i>
 
                 <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
+                  <h4 class="control-sidebar-subheading">Nora đã tham gia danh sách gửi thư</h4>
 
                   <p>nora@example.com</p>
                 </div>
@@ -411,21 +420,21 @@
                 <i class="menu-icon fa fa-file-code-o bg-green"></i>
 
                 <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
+                  <h4 class="control-sidebar-subheading">Công việc Cron 254 đã được thực thi</h4>
 
-                  <p>Execution time 5 seconds</p>
+                  <p>Thời gian thực thi: 5 giây</p>
                 </div>
               </a>
             </li>
           </ul>
           <!-- /.control-sidebar-menu -->
 
-          <h3 class="control-sidebar-heading">Tasks Progress</h3>
+          <h3 class="control-sidebar-heading">Tiến độ công việc</h3>
           <ul class="control-sidebar-menu">
             <li>
               <a href="javascript:void(0)">
                 <h4 class="control-sidebar-subheading">
-                  Custom Template Design
+                  hiết kế mẫu tùy chỉnh
                   <span class="label label-danger pull-right">70%</span>
                 </h4>
 
@@ -437,7 +446,7 @@
             <li>
               <a href="javascript:void(0)">
                 <h4 class="control-sidebar-subheading">
-                  Update Resume
+                 Cập nhật sơ yếu lý lịch
                   <span class="label label-success pull-right">95%</span>
                 </h4>
 
@@ -449,7 +458,7 @@
             <li>
               <a href="javascript:void(0)">
                 <h4 class="control-sidebar-subheading">
-                  Laravel Integration
+                 Tích hợp Laravel
                   <span class="label label-warning pull-right">50%</span>
                 </h4>
 
@@ -461,7 +470,7 @@
             <li>
               <a href="javascript:void(0)">
                 <h4 class="control-sidebar-subheading">
-                  Back End Framework
+                 Khung phần mềm phía máy chủ
                   <span class="label label-primary pull-right">68%</span>
                 </h4>
 
@@ -476,54 +485,54 @@
         </div>
         <!-- /.tab-pane -->
         <!-- Stats tab content -->
-        <div class="tab-pane" id="control-sidebar-stats-tab">Stats Tab Content</div>
+        <div class="tab-pane" id="control-sidebar-stats-tab">Nội dung tab Thống kê</div>
         <!-- /.tab-pane -->
         <!-- Settings tab content -->
         <div class="tab-pane" id="control-sidebar-settings-tab">
           <form method="post">
-            <h3 class="control-sidebar-heading">General Settings</h3>
+            <h3 class="control-sidebar-heading">Cài đặt chung</h3>
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Report panel usage
+               Sử dụng bảng báo cáo
                 <input type="checkbox" class="pull-right" checked>
               </label>
 
               <p>
-                Some information about this general settings option
+                Một số thông tin về tùy chọn cài đặt chung này
               </p>
             </div>
             <!-- /.form-group -->
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Allow mail redirect
+                Cho phép chuyển hướng thư
                 <input type="checkbox" class="pull-right" checked>
               </label>
 
               <p>
-                Other sets of options are available
+              Các bộ tùy chọn khác cũng có sẵn.
               </p>
             </div>
             <!-- /.form-group -->
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Expose author name in posts
+                Hiển thị tên tác giả trong bài đăng
                 <input type="checkbox" class="pull-right" checked>
               </label>
 
               <p>
-                Allow the user to show his name in blog posts
+                Cho phép người dùng hiển thị tên của họ trong bài đăng trên blog.
               </p>
             </div>
             <!-- /.form-group -->
 
-            <h3 class="control-sidebar-heading">Chat Settings</h3>
+            <h3 class="control-sidebar-heading">Cài đặt trò chuyện</h3>
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Show me as online
+                Hiển thị trạng thái trực tuyến của tôi
                 <input type="checkbox" class="pull-right" checked>
               </label>
             </div>
@@ -531,7 +540,7 @@
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Turn off notifications
+                Tắt thông báo
                 <input type="checkbox" class="pull-right">
               </label>
             </div>
@@ -539,7 +548,7 @@
 
             <div class="form-group">
               <label class="control-sidebar-subheading">
-                Delete chat history
+                Xóa lịch sử trò chuyện
                 <a href="javascript:void(0)" class="text-red pull-right"><i class="fa fa-trash-o"></i></a>
               </label>
             </div>
@@ -597,45 +606,43 @@
   <script src="{{asset('/datatable_js/jquery.dataTables.min.js')}}"></script>
 
 
-  <!-- firebase 15/7/2019-->
-  <!-- The core Firebase JS SDK is always required and must be listed first -->
-  <script src=""></script>
-  <!-- TODO: Add SDKs for Firebase products that you want to use
-     https://firebase.google.com/docs/web/setup#config-web-app -->
-
-  <script src="{{asset('firebase/fb.js')}}"></script>
-
   <script>
-    var database = firebase.database();
-
-    // get data
-    var lastIndexTwo = 0;
-    var now = new Date();
-    var url = location.protocol + "//" + location.host;
-
-    var ref = firebase.database().ref('notifications');
-
-    ref.on("value", function(snapshot) {
-      var value = snapshot.val();
-      var htmls = [];
-      $.each(value, function(index, value) {
-        if (value) {
-          var ts = new Date(value.created_at);
-          if (ts.getFullYear() == now.getFullYear() && ts.getMonth() == now.getMonth() && ts.getDate() == now.getDate()) {
-            htmls.push('<li>' +
-              '<a href="' + url + value.path + '">' +
-              '<i class="fa fa-shopping-cart text-green"></i>' + value.content +
-              '</a>' +
-              '</li>');
+    function fetchNotifications() {
+      $.ajax({
+        url: "{{ url('/admin/get-notifications') }}",
+        type: 'GET',
+        dataType: 'json',
+        success: function(data) {
+          var htmls = [];
+          if (data.notifications.length > 0) {
+            $.each(data.notifications, function(index, value) {
+              htmls.push('<li>' +
+                '<a href="' + value.path + '">' +
+                '<i class="fa fa-shopping-cart text-green"></i> ' + value.content +
+                '</a>' +
+                '</li>');
+            });
+          } else {
+            htmls.push('<li class="text-center" style="padding: 10px;">Không có thông báo mới</li>');
           }
-        }
-        lastIndexTwo = index;
-      });
 
-      $('#tbody').html(htmls.reverse());
-      $('.count-notifications').html(htmls.length);
-    }, function(error) {
-      console.log("Error: " + error.code);
+          $('#tbody').html(htmls);
+          if (data.count > 0) {
+            $('.count-notifications').html(data.count).show();
+          } else {
+            $('.count-notifications').hide();
+          }
+        },
+        error: function(error) {
+          console.log("Error fetching notifications: ", error);
+        }
+      });
+    }
+
+    $(document).ready(function() {
+      fetchNotifications();
+      // Tự động cập nhật sau mỗi 1 phút
+      setInterval(fetchNotifications, 60000);
     });
   </script>
 </body>

@@ -7,7 +7,8 @@
     <title>
         @yield('title')
     </title>
-    <meta name="description" content="Đến với mọi cửa hàng của MClothing, bạn đều được trải nghiệm và mua sắm những sản phẩm chất lượng cao, uy tín hàng đầu trên thị trường chăm sóc sức khỏe">
+    <meta name="description"
+        content="Đến với mọi cửa hàng của MClothing, bạn đều được trải nghiệm và mua sắm những sản phẩm chất lượng cao, uy tín hàng đầu trên thị trường chăm sóc sức khỏe">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="HTMLCooker">
 
@@ -65,7 +66,7 @@
     <!-- Fashion CSS -->
     <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/style_fashion.css')}}" />
     <!-- Fashion CSS -->
-    <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/color.css')}}" />
+    <link rel='stylesheet' type='text/css' media='all' href="{{asset('home/css/color.css')}}?v=1.1" />
 
     <!--Search CSS -->
     <link rel="stylesheet" type="text/css" href="{{asset('home/css/searching-v1.css')}}" media="all" />
@@ -110,7 +111,9 @@
             <div class="global-site-notice noscript">
                 <div class="notice-inner">
                     <p> <strong>JavaScript dường như đã bị vô hiệu hóa trong trình duyệt của bạn.</strong>
-                        <br /> Bạn phải bật JavaScript trong trình duyệt của mình để sử dụng chức năng của trang web này.</p>
+                        <br /> Bạn phải bật JavaScript trong trình duyệt của mình để sử dụng chức năng của trang web
+                        này.
+                    </p>
                 </div>
             </div>
         </noscript>
@@ -126,8 +129,10 @@
                         </div>
                         <div class="em-logo col-xs-10" style="margin-right: 0px;">
                             <a href="tel:0123 456 789">
-                                <img src="{{asset('/images/icons/call-2.gif')}}" alt="" style="width: 25px; height: 25px;">
-                                <span style="font-weight:bold; font-size:14px;"><span style="color:#FF6600;">0123 456 789</span></span>
+                                <img src="{{asset('/images/icons/call-2.gif')}}" alt=""
+                                    style="width: 25px; height: 25px;">
+                                <span style="font-weight:bold; font-size:14px;"><span style="color:#FF6600;">0123 456
+                                        789</span></span>
                             </a>
                         </div>
                     </div>
@@ -145,7 +150,8 @@
                                     <form method="get" action="{{ url('/search') }}">
                                         <div class="form-search no_cate_search">
                                             <div class="text-search">
-                                                <input id="search-mobile" type="text" name="parameter" value="" class="input-text" maxlength="128" />
+                                                <input id="search-mobile" type="text" name="parameter" value=""
+                                                    class="input-text" maxlength="128" />
                                                 <button type="submit" title="Search" id="btn-search" class="button">
                                                 </button>
                                                 <div id="search_autocomplete_mobile" class="search-autocomplete"></div>
@@ -158,24 +164,26 @@
                                 <div class="em-wrapper-topcart-mobile em-no-quickshop">
                                     <div class="em-container-topcart">
                                         <div class="em-summary-topcart">
-                                            <a id="em-amount-cart-link" class="em-amount-topcart" href="{{ url('/checkout/cart') }}">
+                                            <a id="em-amount-cart-link" class="em-amount-topcart"
+                                                href="{{ url('/checkout/cart') }}">
                                                 @if(Session::get('cart'))
-                                                <?php $qty = 0; ?>
-                                                @foreach(Session::get('cart') as $id => $item)
-                                                <?php
-                                                $qty += (int) $item['qty'];
-                                                ?>
-                                                @endforeach
-                                                <span class="em-topcart-qty" id="cart_qty">{{$qty}}</span> </a>
-                                            @else
-                                            <span class="em-topcart-qty" id="cart_qty">0</span> </a>
+                                                    <?php    $qty = 0; ?>
+                                                    @foreach(Session::get('cart') as $id => $item)
+                                                                                                <?php
+                                                        $qty += (int) $item['qty'];
+                                                                                                                                                                                                                                                ?>
+                                                    @endforeach
+                                                    <span class="em-topcart-qty" id="cart_qty">{{$qty}}</span> </a>
+                                                @else
+                                                <span class="em-topcart-qty" id="cart_qty">0</span> </a>
                                             @endif
                                             </a>
                                         </div>
                                     </div>
                                 </div>
                             </div><!-- /.em-top-cart -->
-                            <div id="em-mheader-wrapper-menu"> <span class="visible-xs fa fa-bars" id="em-mheader-menu-icon"></span>
+                            <div id="em-mheader-wrapper-menu"> <span class="visible-xs fa fa-bars"
+                                    id="em-mheader-menu-icon"></span>
                                 <div id="em-mheader-menu-content" style="display: none;">
                                     <div class="em-wrapper-top">
                                         <div class="em-language-currency row">
@@ -187,30 +195,38 @@
                                             <div class="">
                                                 <ul class="top-header-link links">
                                                     @if(Auth::check())
-                                                    <li class="first col-xs-8">
-                                                        <a class="fa fa-user" href="{{ url('/my_account/'.Auth::user()->id) }}">
-                                                            <span>{{Auth::user()->name}}</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="col-xs-8">
-                                                        <a class='fa fa-sign-out' href="{{ url('/logout') }}">
-                                                            <span>Đăng xuất</span>
-                                                        </a>
-                                                    </li>
+                                                        <li class="first col-xs-8">
+                                                            <a class="fa fa-user"
+                                                                href="{{ url('/my_account/' . Auth::user()->id) }}">
+                                                                <span>{{Auth::user()->name}}</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="col-xs-8">
+                                                            <a class='fa fa-heart' href="{{ url('/wishlist') }}">
+                                                                <span>Yêu thích</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="col-xs-8">
+                                                            <a class='fa fa-sign-out' href="{{ url('/logout') }}">
+                                                                <span>Đăng xuất</span>
+                                                            </a>
+                                                        </li>
                                                     @else
-                                                    <li class="first col-xs-8">
-                                                        <a class="login-link fa fa-user" href="{{ url('/login') }}">
-                                                            <span>Đăng nhập</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="col-xs-8">
-                                                        <a class='signup-link fa fa-user-plus' href="{{ url('/register') }}">
-                                                            <span>Đăng kí</span>
-                                                        </a>
-                                                    </li>
+                                                        <li class="first col-xs-8">
+                                                            <a class="login-link fa fa-user" href="{{ url('/login') }}">
+                                                                <span>Đăng nhập</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="col-xs-8">
+                                                            <a class='signup-link fa fa-user-plus'
+                                                                href="{{ url('/register') }}">
+                                                                <span>Đăng kí</span>
+                                                            </a>
+                                                        </li>
                                                     @endif
                                                     <li class="last col-xs-8">
-                                                        <a href="{{ url('checkout/cart') }}" class="checkout-link fa fa-shopping-cart">
+                                                        <a href="{{ url('checkout/cart') }}"
+                                                            class="checkout-link fa fa-shopping-cart">
                                                             <span>Giỏ hàng</span></a>
                                                     </li>
                                                 </ul>
@@ -225,12 +241,19 @@
                                                         <div class="em_nav" id="toogle_menu_7_5505">
                                                             <ul class="hnav em_menu_mobile">
 
-                                                                <li class="menu-item-link menu-item-depth-0 dd-menu-link fa fa-list">
-                                                                    <a class="em-menu-link" href="{{url('/')}}"> <span style="text-transform: uppercase;">Trang chủ</span> </a>
+                                                                <li
+                                                                    class="menu-item-link menu-item-depth-0 dd-menu-link fa fa-list">
+                                                                    <a class="em-menu-link" href="{{url('/')}}"> <span
+                                                                            style="text-transform: uppercase;">Trang
+                                                                            chủ</span> </a>
                                                                 </li><!-- /.menu-item-link -->
 
-                                                                <li class="menu-item-link menu-item-depth-0 dd-menu-link fa fa-address-book-o">
-                                                                    <a class="em-menu-link" href="{{ url('/tin-tuc-su-kien') }}"> <span style="text-transform: uppercase;"> Sức khỏe cho bé</span> </a>
+                                                                <li
+                                                                    class="menu-item-link menu-item-depth-0 dd-menu-link fa fa-address-book-o">
+                                                                    <a class="em-menu-link"
+                                                                        href="{{ url('/tin-tuc-su-kien') }}"> <span
+                                                                            style="text-transform: uppercase;"> Sức khỏe
+                                                                            cho bé</span> </a>
                                                                 </li><!-- /.menu-item-link -->
                                                             </ul>
                                                         </div>
@@ -255,7 +278,8 @@
                                             <ul style="margin-bottom: 0px !important;">
                                                 <li class="">
                                                     {{-- <a href="{{url('/')}}">
-                                                        <img src="{{asset('/images/icons/logo-store-text.png')}}" alt="" style="height: 115px; width: 320px; margin-bottom: -90px; margin-top: -30px; padding-left: -8px; margin-left: -35px;">
+                                                        <img src="{{asset('/images/icons/logo-store-text.png')}}" alt=""
+                                                            style="height: 115px; width: 320px; margin-bottom: -90px; margin-top: -30px; padding-left: -8px; margin-left: -35px;">
                                                     </a> --}}
                                                 </li>
                                             </ul>
@@ -264,8 +288,11 @@
                                             <ul style="margin-bottom: 0px !important;">
                                                 <li class="">
                                                     <a href="tel:0123 456 789">
-                                                        <img src="{{asset('/images/icons/call-2.gif')}}" alt="" style="width: 25px; height: 25px;">
-                                                        <span style="font-weight:bold; font-size:14px;"><span>Hotline:</span> <span style="color:#FF6600;">0123 456 789</span></span>
+                                                        <img src="{{asset('/images/icons/call-2.gif')}}" alt=""
+                                                            style="width: 25px; height: 25px;">
+                                                        <span
+                                                            style="font-weight:bold; font-size:14px;"><span>Hotline:</span>
+                                                            <span style="color:#FF6600;">0123 456 789</span></span>
                                                     </a>
                                                 </li>
                                             </ul>
@@ -277,14 +304,23 @@
                                             <div class="em-top-search">
                                                 <div class="em-wrapper-js-search em-search-style01">
                                                     <div class="em-wrapper-search em-no-category-search">
-                                                        <a class="em-search-icon" title="Search" href="javascript:void(0);" id="link-search"><span>Search</span></a>
+                                                        <a class="em-search-icon" title="Search"
+                                                            href="javascript:void(0);"
+                                                            id="link-search"><span>Search</span></a>
                                                         <div class="em-container-js-search" style="display: none;">
-                                                            <form id="search_mini_form" method="get" action="{{ url('/search') }}">
+                                                            <form id="search_mini_form" method="get"
+                                                                action="{{ url('/search') }}">
                                                                 <div class="form-search no_cate_search">
                                                                     <div class="text-search">
                                                                         <label for="search">Tìm kiếm</label>
-                                                                        <input id="search" type="text" name="parameter" value="" class="input-text" maxlength="128" placeholder="Bạn tìm kiếm sản phẩm gì? ..." onkeyup="searching()" />
-                                                                        <button type="submit" title="Search" id="btn-search" class="button"><span><span>Tìm kiếm</span></span>
+                                                                        <input id="search" type="text" name="parameter"
+                                                                            value="" class="input-text" maxlength="128"
+                                                                            placeholder="Bạn tìm kiếm sản phẩm gì? ..."
+                                                                            onkeyup="searching()" />
+                                                                        <button type="submit" title="Search"
+                                                                            id="btn-search"
+                                                                            class="button"><span><span>Tìm
+                                                                                    kiếm</span></span>
                                                                         </button>
                                                                     </div>
                                                                 </div>
@@ -300,85 +336,113 @@
                                         <div class="em-top-links">
                                             <div class="f-right"></div>
                                             @if(!Auth::check())
-                                            <ul class="list-inline f-right">
-                                                <li><a class="em-register-link" href="{{url('/register')}}" id="link-register">Đăng ký</a></li>
-                                            </ul>
-                                            <div id="em-login-link" class="account-link f-right em-non-login">
-                                                <a href="{{url('/login')}}" class="link-account" id="link-login">Đăng nhập</a>
-                                                <div class="em-account" id="em-account-login-form" style="display: none;">
-                                                    <form method="post" id="top-login-form">
-                                                        <div class="block-content">
-                                                            <ul class="form-list">
-                                                                <li>
-                                                                    <div class="alert alert-warning mini-login-faile-msg" style="display:none">
-                                                                        <ul></ul>
-                                                                    </div>
+                                                <ul class="list-inline f-right">
+                                                    <li><a class="em-register-link" href="{{url('/register')}}"
+                                                            id="link-register">Đăng ký</a></li>
+                                                </ul>
+                                                <div id="em-login-link" class="account-link f-right em-non-login">
+                                                    <a href="{{url('/login')}}" class="link-account" id="link-login">Đăng
+                                                        nhập</a>
+                                                    <div class="em-account" id="em-account-login-form"
+                                                        style="display: none;">
+                                                        <form method="post" id="top-login-form">
+                                                            <div class="block-content">
+                                                                <ul class="form-list">
+                                                                    <li>
+                                                                        <div class="alert alert-warning mini-login-faile-msg"
+                                                                            style="display:none">
+                                                                            <ul></ul>
+                                                                        </div>
 
-                                                                    <div class="alert alert-danger mini-access-faile-msg" style="display:none">
-                                                                        <ul></ul>
-                                                                    </div>
+                                                                        <div class="alert alert-danger mini-access-faile-msg"
+                                                                            style="display:none">
+                                                                            <ul></ul>
+                                                                        </div>
 
-                                                                    <div class="alert alert-danger mini-user-block-msg" style="display:none">
-                                                                        <ul></ul>
-                                                                    </div>
+                                                                        <div class="alert alert-danger mini-user-block-msg"
+                                                                            style="display:none">
+                                                                            <ul></ul>
+                                                                        </div>
 
-                                                                    <div class="alert alert-warning mini-user-incorrect-msg" style="display:none">
-                                                                        <ul></ul>
+                                                                        <div class="alert alert-warning mini-user-incorrect-msg"
+                                                                            style="display:none">
+                                                                            <ul></ul>
+                                                                        </div>
+                                                                    </li>
+                                                                </ul>
+                                                                <ul class="form-list">
+                                                                    <li>
+                                                                        <label for="mini-login">Số điện thoại<em>*</em>
+                                                                        </label>
+                                                                        <input type="text" id="mini-phone"
+                                                                            class="input-text" />
+                                                                    </li>
+                                                                    <li>
+                                                                        <label for="mini-password">Mật khẩu<em>*</em>
+                                                                        </label>
+                                                                        <input type="password" id="mini-password"
+                                                                            class="input-text" />
+                                                                    </li>
+                                                                </ul>
+                                                                <div class="action-forgot">
+                                                                    <div class="login_forgotpassword">
+                                                                        <p><a href="{{ url('/forgot/password') }}">Quên mật
+                                                                                khẩu?</a>
+                                                                        </p>
+                                                                        <p><span>Bạn không có tài khoản?</span><a
+                                                                                class="create-account-link-wishlist"
+                                                                                href="{{ url('/register') }}">Đăng ký
+                                                                                ngay</a>
+                                                                        </p>
                                                                     </div>
-                                                                </li>
-                                                            </ul>
-                                                            <ul class="form-list">
-                                                                <li>
-                                                                    <label for="mini-login">Số điện thoại<em>*</em>
-                                                                    </label>
-                                                                    <input type="text" id="mini-phone" class="input-text" />
-                                                                </li>
-                                                                <li>
-                                                                    <label for="mini-password">Mật khẩu<em>*</em>
-                                                                    </label>
-                                                                    <input type="password" id="mini-password" class="input-text" />
-                                                                </li>
-                                                            </ul>
-                                                            <div class="action-forgot">
-                                                                <div class="login_forgotpassword">
-                                                                    <p><a href="{{ url('/forgot/password') }}">Quên mật khẩu?</a>
-                                                                    </p>
-                                                                    <p><span>Bạn không có tài khoản?</span><a class="create-account-link-wishlist" href="{{ url('/register') }}">Đăng ký ngay</a>
-                                                                    </p>
-                                                                </div>
-                                                                <div class="actions">
-                                                                    <button type="button" class="button mini-btn-login"><span><span>Đăng nhập</span></span>
-                                                                    </button>
+                                                                    <div class="actions">
+                                                                        <button type="button"
+                                                                            class="button mini-btn-login"><span><span>Đăng
+                                                                                    nhập</span></span>
+                                                                        </button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    </form><!-- /#top-login-form -->
-                                                </div><!-- /#em-account-login-form -->
-                                            </div><!-- /#em-login-link -->
+                                                        </form><!-- /#top-login-form -->
+                                                    </div><!-- /#em-account-login-form -->
+                                                </div><!-- /#em-login-link -->
                                             @else
-                                            <div id="em-login-link" class="account-link f-right">
-                                                <a href="javascript:void(0)" class="menu-account" id="username">
-                                                    Chào {{Auth::user()->name}}
-                                                </a>
-                                                <div class="em-account" id="em-account-login-form" style="display: none;">
-                                                    <div class="block-menu">
-                                                        <ul class="form-menu">
-                                                            <li style="margin-top : 5px;">
-                                                                <a href="{{ url('/my_account/'.Auth::user()->id) }}" id="link-my-account"><i class="fa fa-child"></i> Thông tin cá nhân</a>
-                                                            </li>
-                                                            <li style="margin-top : 15px;">
-                                                                <a href="{{ url('/transaction/history/'.Auth::user()->id) }}" id="link-transaction-history"><i class="fa fa-shopping-cart"></i> Lịch sử đặt hàng</a>
-                                                            </li>
-                                                            <li style="margin-top : 15px;">
-                                                                <a href="{{ url('/change/password') }}" id="link-change-password"><i class="fa fa-recycle"></i> Đổi mật khẩu</a>
-                                                            </li>
-                                                            <li style="margin-top : 15px;">
-                                                                <a href="{{ url('/logout') }}" id="link-logout"><i class="fa fa-sign-out"></i> Đăng xuất</a>
-                                                            </li>
-                                                        </ul>
+                                                <div id="em-login-link" class="account-link f-right">
+                                                    <a href="javascript:void(0)" class="menu-account" id="username">
+                                                        Chào {{Auth::user()->name}}
+                                                    </a>
+                                                    <div class="em-account" id="em-account-login-form"
+                                                        style="display: none;">
+                                                        <div class="block-menu">
+                                                            <ul class="form-menu">
+                                                                <li style="margin-top : 5px;">
+                                                                    <a href="{{ url('/my_account/' . Auth::user()->id) }}"
+                                                                        id="link-my-account"><i class="fa fa-child"></i>
+                                                                        Thông tin cá nhân</a>
+                                                                </li>
+                                                                <li style="margin-top : 15px;">
+                                                                    <a href="{{ url('/transaction/history/' . Auth::user()->id) }}"
+                                                                        id="link-transaction-history"><i
+                                                                            class="fa fa-shopping-cart"></i> Lịch sử đặt
+                                                                        hàng</a>
+                                                                </li>
+                                                                <li style="margin-top : 15px;">
+                                                                    <a href="{{ url('/wishlist') }}" id="link-wishlist"><i
+                                                                            class="fa fa-heart"></i> Sản phẩm yêu thích</a>
+                                                                </li>
+                                                                <li style="margin-top : 15px;">
+                                                                    <a href="{{ url('/change/password') }}"
+                                                                        id="link-change-password"><i
+                                                                            class="fa fa-recycle"></i> Đổi mật khẩu</a>
+                                                                </li>
+                                                                <li style="margin-top : 15px;">
+                                                                    <a href="{{ url('/logout') }}" id="link-logout"><i
+                                                                            class="fa fa-sign-out"></i> Đăng xuất</a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
                                             @endif
                                         </div><!-- /.em-top-links -->
                                     </div>
@@ -391,29 +455,39 @@
                         <div class="container em-menu-fix-pos">
                             <div class="row">
                                 <div class="col-sm-24">
-                                    <div class="em-logo f-left" style="width : 85px; height : 75px; box-sizing : border-box;">
+                                    <div class="em-logo f-left"
+                                        style="width : 85px; height : 75px; box-sizing : border-box;">
                                         <a href="/" class="logo">
-                                            <img class="retina-img" src="{{asset('/images/icons/logo-store.png')}}" style="max-height : 75px;padding-top: 4px;" />
+                                            <img class="retina-img" src="{{asset('/images/icons/logo-store.png')}}"
+                                                style="max-height : 75px;padding-top: 4px;" />
                                         </a>
                                     </div>
                                     <div class="em-logo-sticky f-left">
                                         <a href="/" class="logo">
-                                            <img class="retina-img" src="{{asset('/images/icons/logo-store.png')}}" style="width : 55px; height : 52px;" />
+                                            <img class="retina-img" src="{{asset('/images/icons/logo-store.png')}}"
+                                                style="width : 55px; height : 52px;" />
                                         </a>
                                     </div>
                                     <div class="em-search em-search-sticky f-right">
                                         <div class="em-top-search">
                                             <div class="em-wrapper-js-search em-search-style01">
                                                 <div class="em-wrapper-search">
-                                                    <a class="em-search-icon" title="Search" href="javascript:void(0);" id="link-search">
+                                                    <a class="em-search-icon" title="Search" href="javascript:void(0);"
+                                                        id="link-search">
                                                         <span>Search</span>
                                                     </a>
                                                     <div class="em-container-js-search" style="display: none;">
-                                                        <form id="search_mini_form_fixed_top" method="get" action="{{ url('/search') }}">
+                                                        <form id="search_mini_form_fixed_top" method="get"
+                                                            action="{{ url('/search') }}">
                                                             <div class="form-search">
                                                                 <label for="search">Search:</label>
-                                                                <input id="search-fixed-top" type="text" name="parameter" value="" class="input-text" maxlength="128" placeholder="Bạn tìm kiếm sản phẩm gì?..." onkeyup="miniSearching()" />
-                                                                <button type="submit" title="Search" id="btn-search" class="button">
+                                                                <input id="search-fixed-top" type="text"
+                                                                    name="parameter" value="" class="input-text"
+                                                                    maxlength="128"
+                                                                    placeholder="Bạn tìm kiếm sản phẩm gì?..."
+                                                                    onkeyup="miniSearching()" />
+                                                                <button type="submit" title="Search" id="btn-search"
+                                                                    class="button">
                                                                     <span><span>Tìm kiếm</span></span>
                                                                 </button>
                                                             </div>
@@ -430,17 +504,18 @@
                                         <div class="em-wrapper-js-topcart em-wrapper-topcart em-no-quickshop">
                                             <div class="em-container-topcart">
                                                 <div class="em-summary-topcart">
-                                                    <a class="em-amount-js-topcart em-amount-topcart" title="Giỏ hàng" href="{{ url('/checkout/cart') }}">
+                                                    <a class="em-amount-js-topcart em-amount-topcart" title="Giỏ hàng"
+                                                        href="{{ url('/checkout/cart') }}">
                                                         @if(Session::get('cart'))
-                                                        <?php $qty = 0; ?>
-                                                        @foreach(Session::get('cart') as $id => $item)
-                                                        <?php
-                                                        $qty += (int) $item['qty'];
-                                                        ?>
-                                                        @endforeach
-                                                        <span class="em-topcart-qty" id="cart_qty">{{$qty}}</span> </a>
-                                                    @else
-                                                    <span class="em-topcart-qty" id="cart_qty">0</span> </a>
+                                                            <?php    $qty = 0; ?>
+                                                            @foreach(Session::get('cart') as $id => $item)
+                                                                                                                <?php
+                                                                $qty += (int) $item['qty'];
+                                                                                                                                                                                                                                                                                        ?>
+                                                            @endforeach
+                                                            <span class="em-topcart-qty" id="cart_qty">{{$qty}}</span> </a>
+                                                        @else
+                                                        <span class="em-topcart-qty" id="cart_qty">0</span> </a>
                                                     @endif
                                                 </div>
                                             </div>
@@ -452,28 +527,39 @@
                                                 <div class="megamenu-wrapper wrapper-4_7164">
                                                     <div class="em_nav" id="toogle_menu_4_7164">
                                                         <ul class="hnav em_hoz_menu effect-menu">
-                                                            <li class="menu-item-link menu-item-depth-0  menu-item-parent">
-                                                                <a class="em-menu-link" href="{{url('/')}}" id="link-home"> <span>Trang chủ</span> </a>
+                                                            <li
+                                                                class="menu-item-link menu-item-depth-0  menu-item-parent">
+                                                                <a class="em-menu-link" href="{{url('/')}}"
+                                                                    id="link-home"> <span>Trang chủ</span> </a>
                                                             </li><!-- /.menu-item-link -->
 
-                                                            <li class="menu-item-link menu-item-depth-0 hidden-sm hidden-md menu-item-parent">
-                                                                <a class="em-menu-link" href="{{ url('/tin-tuc-su-kien') }}"> <span>Tin tức - sự kiên</span> </a>
+                                                            <li
+                                                                class="menu-item-link menu-item-depth-0 hidden-sm hidden-md menu-item-parent">
+                                                                <a class="em-menu-link"
+                                                                    href="{{ url('/tin-tuc-su-kien') }}"> <span>Tin tức
+                                                                        - sự kiên</span> </a>
                                                                 <ul class="menu-container" style="dropdown-menu">
-                                                                    <li class="menu-item-vbox menu-item-depth-1 col-menu menu_col5 grid_6 menu-item-parent" style="">
+                                                                    <li class="menu-item-vbox menu-item-depth-1 col-menu menu_col5 grid_6 menu-item-parent"
+                                                                        style="">
                                                                         <ul class="menu-container">
-                                                                            <li class="menu-item-text menu-item-depth-2  col-md-24 ">
+                                                                            <li
+                                                                                class="menu-item-text menu-item-depth-2  col-md-24 ">
                                                                                 <div class="em-line-01">
                                                                                     <div>
-                                                                                        <ul class="menu-container" style="">
+                                                                                        <ul class="menu-container"
+                                                                                            style="">
                                                                                             @if(isset($post_categories))
-                                                                                            @foreach($post_categories as $value)
-                                                                                            <li class="menu-item-link menu-item-depth-1 first">
-                                                                                                <a class="em-menu-link" href="/chuyen-muc/{{$value->slug}}">
-                                                                                                    <span>{{$value->name}}</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                            @endforeach
-                                                                                            @endif </ul><!-- /.menu-container -->
+                                                                                                @foreach($post_categories as $value)
+                                                                                                    <li
+                                                                                                        class="menu-item-link menu-item-depth-1 first">
+                                                                                                        <a class="em-menu-link"
+                                                                                                            href="/chuyen-muc/{{$value->slug}}">
+                                                                                                            <span>{{$value->name}}</span>
+                                                                                                        </a>
+                                                                                                    </li>
+                                                                                                @endforeach
+                                                                                            @endif
+                                                                                        </ul><!-- /.menu-container -->
                                                                                     </div>
                                                                                 </div>
                                                                             </li>
@@ -482,12 +568,16 @@
                                                                 </ul><!-- /.menu-container -->
                                                             </li><!-- /.menu-item-link -->
 
-                                                            <li class="menu-item-link menu-item-depth-0  menu-item-parent">
-                                                                <a class="em-menu-link" href="{{ url('/gioi-thieu') }}"> <span> Giới thiệu </span> </a>
+                                                            <li
+                                                                class="menu-item-link menu-item-depth-0  menu-item-parent">
+                                                                <a class="em-menu-link" href="{{ url('/gioi-thieu') }}">
+                                                                    <span> Giới thiệu </span> </a>
                                                             </li><!-- /.menu-item-link -->
 
-                                                            <li class="menu-item-link menu-item-depth-0  menu-item-parent">
-                                                                <a class="em-menu-link" href="{{ url('/lien-he') }}" id="link-contact"> <span> Liên hệ </span> </a>
+                                                            <li
+                                                                class="menu-item-link menu-item-depth-0  menu-item-parent">
+                                                                <a class="em-menu-link" href="{{ url('/lien-he') }}"
+                                                                    id="link-contact"> <span> Liên hệ </span> </a>
                                                             </li><!-- /.menu-item-link -->
 
                                                         </ul><!-- /.hnav em_hoz_menu -->
@@ -572,7 +662,7 @@
                                                         </a>
                                                     </li>
                                                     <li class="em-links-item">
-                                                        <a href="#">
+                                                        <a href="{{url('/phuong-thuc-van-chuyen')}}">
                                                             <span>Phương thức vận chuyển</span>
                                                         </a>
                                                     </li>
@@ -587,8 +677,13 @@
                                                         </a>
                                                     </li>
                                                     <li class="em-links-item">
-                                                        <a href="#">
+                                                        <a href="{{url('/chinh-sach-bao-mat')}}">
                                                             <span>Chính sách bảo mật</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="em-links-item">
+                                                        <a href="{{url('/quy-dinh-su-dung')}}">
+                                                            <span>Điều khoản sử dụng</span>
                                                         </a>
                                                     </li>
                                                     <li class="em-links-item">
@@ -599,7 +694,8 @@
                                                 </ul>
                                             </div><!-- /.col-sm-4 -->
 
-                                            <div class="col-sm-6 text-center block em_block-tag-cloud" style="margin-bottom : 20px;">
+                                            <div class="col-sm-6 text-center block em_block-tag-cloud"
+                                                style="margin-bottom : 20px;">
                                                 <div class="em-block-title">
                                                     <p class="h4 em-text-upercase"><span>Từ khóa sản phẩm</span>
                                                     </p>
@@ -607,10 +703,11 @@
                                                 <div class="block-content">
                                                     <ul>
                                                         @if(isset($group_promotions))
-                                                        @foreach($group_promotions as $value)
-                                                        <li class="keys"><a href="{{ url('/tu-khoa-san-pham/'.$value->slug) }}">{{$value->name}}</a>
-                                                        </li>
-                                                        @endforeach
+                                                            @foreach($group_promotions as $value)
+                                                                <li class="keys"><a
+                                                                        href="{{ url('/tu-khoa-san-pham/' . $value->slug) }}">{{$value->name}}</a>
+                                                                </li>
+                                                            @endforeach
                                                         @endif
                                                         <style>
                                                             .keys>a:hover {
@@ -631,8 +728,11 @@
                                                 <ul id="collapse02" class="em-links em-block-content block-info">
                                                     <li class="em-links-item">
                                                         <a href="tel:0123 456 789">
-                                                            <img src="{{asset('/images/icons/call-3.gif')}}" alt="" style="width: 40px; height: 40px;">
-                                                            <span style="font-weight:bold; font-size:14px;"><span>Hotline:</span> <span>0123 456 789</span></span>
+                                                            <img src="{{asset('/images/icons/call-3.gif')}}" alt=""
+                                                                style="width: 40px; height: 40px;">
+                                                            <span
+                                                                style="font-weight:bold; font-size:14px;"><span>Hotline:</span>
+                                                                <span>0123 456 789</span></span>
                                                         </a>
                                                     </li>
                                                     <!-- <style>
@@ -642,8 +742,11 @@
                                                     </style> -->
                                                 </ul>
                                                 <div style="margin-top: 30px;">
-                                                    <a target="_blank" href="http://online.gov.vn/Home/WebDetails/63444">
-                                                        <img alt='Bộ công thương' src="{{asset('/images/icons/bo-cong-thuong.png')}}" style="width: 60%; height: auto;" />
+                                                    <a target="_blank"
+                                                        href="http://online.gov.vn/Home/WebDetails/63444">
+                                                        <img alt='Bộ công thương'
+                                                            src="{{asset('/images/icons/bo-cong-thuong.png')}}"
+                                                            style="width: 60%; height: auto;" />
                                                     </a>
                                                 </div>
                                             </div><!-- /.col-sm-4 -->
@@ -654,7 +757,8 @@
                                                 <div class="col-sm-15 first">
                                                     <div class="em-wrapper-newsletter">
                                                         <div class="em-block-title">
-                                                            <p class="h4 em-text-upercase"><span>Đăng ký nhận bản tin</span>
+                                                            <p class="h4 em-text-upercase"><span>Đăng ký nhận bản
+                                                                    tin</span>
                                                             </p>
                                                         </div>
                                                         <div id="collapse07" class="em-block-content em-newsletter">
@@ -663,25 +767,31 @@
                                                                     <div class="block-content">
                                                                         <div class="form-subscribe-content">
                                                                             <div class="input-box">
-                                                                                <input type="text" name="" id="subscribe" class="input-text" placeholder="Nhập email của bạn ..." />
+                                                                                <input type="text" name=""
+                                                                                    id="subscribe" class="input-text"
+                                                                                    placeholder="Nhập email của bạn ..." />
                                                                             </div>
                                                                             <div class="actions">
-                                                                                <button type="button" class="button btn-subscribe">
+                                                                                <button type="button"
+                                                                                    class="button btn-subscribe">
                                                                                     <span><span>Đăng ký</span></span>
                                                                                 </button>
                                                                             </div>
                                                                         </div>
                                                                     </div>
                                                                     <div class="block-content">
-                                                                        <div class="error-message-subscribe" style="display:none; color:#fff; font-size:12px;">
+                                                                        <div class="error-message-subscribe"
+                                                                            style="display:none; color:#fff; font-size:12px;">
                                                                             <ul></ul>
                                                                         </div>
 
-                                                                        <div class="success-message-subscribe" style="display:none; color:#fff; font-size:12px;">
+                                                                        <div class="success-message-subscribe"
+                                                                            style="display:none; color:#fff; font-size:12px;">
                                                                             <ul></ul>
                                                                         </div>
 
-                                                                        <div class="unsuccess-message-subscribe" style="display:none; color:#fff; font-size:12px;">
+                                                                        <div class="unsuccess-message-subscribe"
+                                                                            style="display:none; color:#fff; font-size:12px;">
                                                                             <ul></ul>
                                                                         </div>
                                                                     </div>
@@ -697,7 +807,19 @@
                                                             </p>
                                                         </div>
                                                         <div id="collapse08" class="em-block-content">
-                                                            <p class="em-social"><a class="em-social-icon em-facebook f-left" target="_blank" href="https://www.facebook.com/"><span class="fa fa-fw"></span></a> <a class="em-social-icon em-twitter f-left" href="#"><span class="fa fa-fw"></span></a> <a class="em-social-icon em-pinterest  f-left" href="#"><span class="fa fa-fw"></span></a> <a class="em-social-icon em-google f-left" href="#"><span class="fa fa-fw"></span></a> <a class="em-social-icon em-rss  f-left" href="#"><span class="fa fa-fw"></span></a>
+                                                            <p class="em-social"><a
+                                                                    class="em-social-icon em-facebook f-left"
+                                                                    target="_blank"
+                                                                    href="https://www.facebook.com/"><span
+                                                                        class="fa fa-fw"></span></a> <a
+                                                                    class="em-social-icon em-twitter f-left"
+                                                                    href="#"><span class="fa fa-fw"></span></a> <a
+                                                                    class="em-social-icon em-pinterest  f-left"
+                                                                    href="#"><span class="fa fa-fw"></span></a> <a
+                                                                    class="em-social-icon em-google f-left"
+                                                                    href="#"><span class="fa fa-fw"></span></a> <a
+                                                                    class="em-social-icon em-rss  f-left" href="#"><span
+                                                                        class="fa fa-fw"></span></a>
                                                             </p>
                                                         </div>
                                                     </div>
@@ -727,7 +849,8 @@
 
         </div><!-- /.page -->
     </div><!-- /.wrapper -->
-
+    @include('partials.zalo_chat')
+    @include('partials.phone_button')
 </body>
 
 </html>
@@ -736,7 +859,7 @@
 <script type="text/javascript" src="{{asset('js/searching-v1.js')}}"></script>
 
 <script type="text/javascript">
-    $('.mini-btn-login').click(function() {
+    $('.mini-btn-login').click(function () {
         var form_data = new FormData();
         form_data.append("_token", '{{csrf_token()}}');
         form_data.append("phone", $('#mini-phone').val());
@@ -749,7 +872,7 @@
             dataType: 'json',
             contentType: false,
             processData: false,
-            success: function(response) {
+            success: function (response) {
                 if (response.is === 'login-failed') {
                     $(".mini-login-faile-msg").find("ul").html('');
                     $(".mini-login-faile-msg").css('display', 'block');
@@ -757,7 +880,7 @@
                     $(".mini-user-incorrect-msg").css('display', 'none');
                     $(".mini-access-faile-msg").css('display', 'none');
 
-                    $.each(response.error, function(key, value) {
+                    $.each(response.error, function (key, value) {
                         $(".mini-login-faile-msg").find("ul").append('<li>' + value + '</li>');
                     });
                 }
@@ -793,7 +916,7 @@
                 }
 
                 if (response.is === 'login-success') {
-                    setTimeout(function() {
+                    setTimeout(function () {
                         window.location.href = "/";
                     }, 200);
                 }
@@ -803,7 +926,7 @@
 </script>
 
 <script>
-    $('.btn-subscribe').click(function() {
+    $('.btn-subscribe').click(function () {
         var form_data = new FormData();
         form_data.append("_token", '{{csrf_token()}}');
         form_data.append("email", $('#subscribe').val());
@@ -814,14 +937,14 @@
             dataType: 'json',
             contentType: false,
             processData: false,
-            success: function(response) {
+            success: function (response) {
                 if (response.is === 'failed') {
                     $(".error-message-subscribe").find("ul").html('');
                     $(".error-message-subscribe").css('display', 'block');
                     $(".success-message-subscribe").css('display', 'none');
                     $(".unsuccess-message-subscribe").css('display', 'none');
 
-                    $.each(response.error, function(key, value) {
+                    $.each(response.error, function (key, value) {
                         $(".error-message-subscribe").find("ul").append('<li><i class="fa fa-exclamation-triangle"></i> ' + value + '</li>');
                     });
                 }
@@ -848,7 +971,7 @@
 </script>
 
 <script>
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         jQuery('.se-pre-con').fadeOut("slow");
     });
 </script>

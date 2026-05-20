@@ -1,7 +1,7 @@
 @extends('layouts.master_admin') 
 
 @section('controll')
-Thay đổi mật khẩu
+Thay đổi mật khẩu_admin/nhân viên
 @endsection
 
 @section('content')

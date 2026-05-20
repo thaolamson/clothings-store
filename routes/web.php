@@ -41,113 +41,133 @@ use App\Http\Controllers\Customer\WishlistController as CustomerWishlistControll
 use App\Http\Controllers\Customer\TransactionHistoryController as CustomerTransactionHistoryController;
 use App\Http\Controllers\Customer\ContactController as CustomerContactController;
 
-// trang chu 
+// trang chủ
 Route::get('/', function () {
 	return view('home');
 });
-
-// login 
+// quên mật khẩu phía khách hàng
+Route::get('/forgot/password', function () {
+	return view('forgot_password');
+});
+// đăng nhập
 Route::get('/login', function () {
 	return view('login');
 });
-
-// dang nhap 
+// đăng nhập
 Route::post('/login', [CustomerLoginController::class, 'postLogin']);
 
-// dang xuat 
+// Đăng xuất 
 Route::get('/logout', [CustomerLogoutController::class, 'logout']);
 
-// dang ky
+// chính sách bảo mật
+Route::get('/chinh-sach-bao-mat', function () {
+	return view('policy');
+});
+
+// phương thức vận chuyển
+Route::get('/phuong-thuc-van-chuyen', function () {
+	return view('shipment');
+});
+
+//------------------------------
+// Đăng ký
 Route::get('/register', function () {
 	return view('register');
 });
 Route::post('/register', [CustomerRegisterController::class, 'register']);
-// cap nhat thong tin
+// cập nhập thông tin cá nhân
 Route::get('/fulfill/information', [CustomerRegisterController::class, 'fulfill']);
 // tao tai khoan
 Route::post('/create/account', [CustomerRegisterController::class, 'createAccount']);
 
-// tim kiem san pham 
+// Tìm kiếm sản phẩm
 Route::get('/search', [CustomerSearchController::class, 'search']);
 
-// danh mục sản phẩm
+// Danh mục sản phẩm
 Route::get('/cua-hang/{slug}', [CustomerProductController::class, 'fetchProduct']);
 
-// chi tiet san pham 
+// Chi tiết sản phẩm
 Route::get('/san-pham/{slug}', [CustomerHomeController::class, 'productDetail']);
 
-// tat ca bai viet 
+// Tất cả bài viết
 Route::get('/tin-tuc-su-kien', [CustomerHomeController::class, 'index']);
 
-// bai viet theo tag 
+// Bài viết theo tag 
 Route::get('/tag/{slug}', [CustomerHomeController::class, 'postTag']);
 
-// bai viet theo chuyen muc 
+// Bài viết theo chuyên mục 
 Route::get('/chuyen-muc/{slug}', [CustomerHomeController::class, 'postTopic']);
 
-//chi tiet + noi dung bai viet  
+// Chi tiết + nội dung bài viết  
 Route::get('/tin-tuc-su-kien/{slug}', [CustomerHomeController::class, 'postDetail']);
 
-// cart 
-Route::post('/add/item', [CustomerCartController::class, 'addSpecialItem']);
-Route::get('/checkout/cart', [CustomerCartController::class, 'index']);
-Route::post('/checkout/cart', [CustomerCartController::class, 'addItem']);
-Route::delete('/remove-cart/{id}', [CustomerCartController::class, 'remove']);
-Route::get('/clear/cart', [CustomerCartController::class, 'clearCart']);
-// increment 
-Route::post('/increment/cart', [CustomerCartController::class, 'increment']);
-// decrement 
-Route::post('/decrement/cart', [CustomerCartController::class, 'decrement']);
-Route::get('/checkout/cart/item/number', [CustomerCartController::class, 'getItemNumber']);
+// -------------------------------------------
+// Giỏ hàng 
+Route::get('/checkout/cart', [CustomerCartController::class, 'index']);   // danh sách sản phẩm trong giỏ hàng
+Route::post('/add/item', [CustomerCartController::class, 'addSpecialItem']);  // ( không sử dụng vì quần áo phải chọn size rồi mới thêm )
+Route::post('/checkout/cart', [CustomerCartController::class, 'addItem']);  // thêm sản phẩm
+Route::delete('/remove-cart/{id}', [CustomerCartController::class, 'remove']); // xóa 1 sp
+Route::get('/clear/cart', [CustomerCartController::class, 'clearCart']);   // xóa toàn bộ giỏ hàng
+Route::post('/increment/cart', [CustomerCartController::class, 'increment']);  // Tăng số lượng sp của giỏ hàng
+Route::post('/decrement/cart', [CustomerCartController::class, 'decrement']); // giảm số lượng sp của giỏ hàng 
+Route::get('/checkout/cart/item/number', [CustomerCartController::class, 'getItemNumber']); // tổng số lượng sản phẩm trong giỏ hàng
 
-// checkout payment 
+// thanh toán 
 Route::get('/checkout/payment', [CustomerCheckoutController::class, 'index']);
 Route::post('/checkout/payment', [CustomerCheckoutController::class, 'order']);
 Route::get('/vnpay/payment', [CustomerCheckoutController::class, 'webhookBack']);
+Route::get('/checkout/order-received/{order_id}', [CustomerCheckoutController::class, 'orderReceived']);  // đặt hàng thành công
 
-// order-received
-Route::get('/checkout/order-received/{order_id}', [CustomerCheckoutController::class, 'orderReceived']);
+// hủy đơn hàng
+Route::post('/transaction/cancel', [CustomerTransactionHistoryController::class, 'cancelOrder']);
 
+// middleware tài khoản khách hàng
 Route::group(['prefix' => '/', 'middleware' => 'CheckUserLogin'], function () {
-	// my account  
+
+	// thông tin cá nhân  
 	Route::get('/my_account/{customer_id}', [CustomerAccountController::class, 'myAccount']);
-	// update account information 
+
+	// cập nhập thông tin cá nhân
 	Route::post('/my_account', [CustomerAccountController::class, 'updateMyAccount']);
 
-	// change password 
+	// đổi mật khẩu ( khách hàng ) 
 	Route::get('/change/password', [CustomerChangePasswordController::class, 'getFormChangePassword']);
 	Route::post('/change/password', [CustomerChangePasswordController::class, 'changePassword']);
 
-	// wishlist 
+	// yêu thích 
 	Route::get('/wishlist', [CustomerWishlistController::class, 'index']);
 	Route::delete('/remove-wishlist/{product_id}', [CustomerWishlistController::class, 'delete']);
 
-	// my transactions 
+	// lịch sử đặt hàng
 	Route::get('/transaction/history/{customer_id}', [CustomerTransactionHistoryController::class, 'myTransaction']);
-	// order detail 
+
+	// Chi tiết đơn hàng 
 	Route::get('/transaction/detail/{order_id}', [CustomerTransactionHistoryController::class, 'myOrder']);
 });
 
-// add item on wishlist 
+// thêm sp yêu thích 
 Route::post('/wishlist', [CustomerWishlistController::class, 'addWishlist']);
 
-// link 
+// Giới thiệu
 Route::get('/gioi-thieu', function () {
 	return view('introduction');
 });
 
-Route::get('/lien-he', [CustomerContactController::class, 'getFormContact']);
-Route::post('/lien-he', [CustomerContactController::class, 'postFormContact']);
+// Liên hệ
+Route::get('/lien-he', [CustomerContactController::class, 'getFormContact']); // hiển thị form
+Route::post('/lien-he', [CustomerContactController::class, 'postFormContact']); // xử lý dữ liệu gửi liên hệ
 
-// admin
+
+//-----------------------------------------------------------------
+// admin cấp cao
 Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdminLogin'], function () {
-	// customer member 
+	// quản lý khách hàng 
 	Route::get('/user/customer', [UserController::class, 'customer']);
 	Route::put('/user/customer/{id}', [UserController::class, 'updateCustomer']);
 	Route::delete('/user/customer/{id}', [UserController::class, 'destroyCustomer']);
 	Route::get('/user/customer/{id}', [UserController::class, 'show']);
 
-	// collaborator member 
+	// quản lý Nhân viên
 	Route::get('/user/collaborator', [UserController::class, 'collaborator']);
 	Route::post('/user/collaborator', [UserController::class, 'store']);
 	Route::put('/user/collaborator/{id}', [UserController::class, 'updateCollaborator']);
@@ -158,14 +178,16 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdminLogin'], function 
 		return view('user.new_collaborator');
 	});
 
-	// transaction
+	// quản lý thanh toán
 	Route::delete('/transaction/{id}', [TransactionController::class, 'destroy']);
 
-	// report chart
+	// Báo cáo sản phẩm
 	Route::get('/chart', [AdminController::class, 'index']);
 	Route::get('/report_product', function () {
 		return view('admin.report_product');
 	});
+
+	// báo cáo giao dịch
 	Route::get('/report_transaction', function () {
 		return view('admin.report_transaction');
 	});
@@ -174,32 +196,36 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdminLogin'], function 
 	Route::post('/report_transaction/from_date={from_date}&to_date={to_date}&status={status}', [TransactionController::class, 'reportTransaction']);
 	Route::get('/report_transaction/from_date={from_date}&to_date={to_date}&status={status}', [TransactionController::class, 'reportTransaction']);
 
-	// export
+	// thống kê doanh thu
 	Route::get('/export', function () {
 		return view('admin.export');
 	});
 	Route::get('/export-invoices', [InvoiceController::class, 'export'])->name('invoice.export');
 });
 
-// admin-collaborator
+
+//-------------------------------------------------------------
+// middleware tài khoản nhân viên
 Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 
-	// get home page admin 
+	// trang chủ nhân viên 
 	Route::get('/', [AdminController::class, 'homePage']);
 	Route::get('/home', [AdminController::class, 'homePage']);
 
-	// get change pass 
+	// đổi mật khẩu nhân viên 
 	Route::get('/change/password', [LoginController::class, 'getChangePassword']);
 	Route::post('/change/password', [LoginController::class, 'changePassword']);
 
-	// post category 
+	// quản lý danh mục bài viết 
 	Route::resource('post-category', PostCategoryController::class);
 	Route::post('/update-post-category', [PostCategoryController::class, 'edit']);
 	Route::get('/new/post-category', function () {
 		return view('post_category.new_post_category');
 	});
 
-	// posts 
+	// quản lý Bài viết 
+	// Route::resource() trong Laravel là cú pháp dùng để tự động tạo các route CRUD theo chuẩn RESTful cho một controller. 
+	// Thay vì phải khai báo thủ công từng route thêm, sửa, xóa, xem dữ liệu, Laravel sẽ tự động sinh ra toàn bộ route cần thiết chỉ với một dòng lệnh
 	Route::resource('post', PostController::class);
 	Route::get('post/detail/{id}', [PostController::class, 'showPost']);
 	Route::post('post/update', [PostController::class, 'updatePost']);
@@ -207,13 +233,13 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 		return view('post.new_post');
 	});
 
-	// tags 
+	// quản lý tags 
 	Route::resource('tag', TagController::class);
 	Route::get('/new/tag', function () {
 		return view('tag.new_tag');
 	});
-	
-	// manufacturers 
+
+	// quản lý thương hiệu
 	Route::get('/manufacturer', [ManufactureController::class, 'index']);
 	Route::get('/manufacturer/{id}', [ManufactureController::class, 'show']);
 	Route::put('/manufacturer/{id}', [ManufactureController::class, 'update']);
@@ -223,7 +249,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 	});
 	Route::delete('/manufacturer/{id}', [ManufactureController::class, 'destroy']);
 
-	// categories 
+	// quản lý Danh mục 
 	Route::get('/category', [ProductCategoryController::class, 'index']);
 	Route::get('/category/{id}', [ProductCategoryController::class, 'show']);
 	Route::put('/category/{id}', [ProductCategoryController::class, 'update']);
@@ -233,7 +259,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 	});
 	Route::delete('/category/{id}', [ProductCategoryController::class, 'destroy']);
 
-	// products 
+	// quản lý Sản phẩm 
 	Route::get('/product', [ProductController::class, 'index']);
 	Route::get('/product/detail/{id}', [ProductController::class, 'show']);
 	Route::post('/product/update', [ProductController::class, 'update']);
@@ -242,7 +268,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 	Route::delete('/product/{id}', [ProductController::class, 'destroy']);
 	Route::put('/update-status-product/{id}', [ProductController::class, 'updateStatus']);
 
-	// transactions
+	// Quản lý giao dịch ( admin/ nhân viên )
 	Route::get('/transaction', [TransactionController::class, 'index']);
 	Route::get('/transaction_pending', [TransactionController::class, 'pending']);
 	Route::get('/transaction_shipped', [TransactionController::class, 'shipped']);
@@ -252,11 +278,16 @@ Route::group(['prefix' => 'admin', 'middleware' => 'CheckAdmin'], function () {
 	Route::get('/transaction_note/{id}', [TransactionController::class, 'note']);
 	Route::put('/transaction/{id}', [TransactionController::class, 'update']);
 	Route::put('/transaction/cancel/{id}', [TransactionController::class, 'cancelTransaction']);
+	Route::put('/transaction/refund/{id}', [TransactionController::class, 'refundOrder']);
 	Route::delete('/transaction/{id}', [TransactionController::class, 'destroy']);
+	Route::get('/transaction/print/{order_id}', [TransactionController::class, 'generateInvoice']);
 
-	// contacts
+	// liên hệ
 	Route::get('/contact', [ContactController::class, 'index']);
 	Route::delete('/contact/{id}', [ContactController::class, 'destroy']);
+
+	// lấy thông báo mới
+	Route::get('/get-notifications', [TransactionController::class, 'getNotifications']);
 });
 
 // admin

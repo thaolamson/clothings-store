@@ -28,7 +28,7 @@
 
                                 <p>Đội ngũ giao hàng chuyên nghiệp, giao hàng nhanh chóng cho bạn những trải nghiệm tốt nhất.</p>
 
-                                <p>Mọi vấn đề thắc mắc, xin liên hệ số điện thoại hotline: 0123 456 789 hoặc gửi thư tới địa chỉ: fashionmclothingstore@gmail.com</p>
+                                <p>Mọi vấn đề thắc mắc, xin liên hệ số điện thoại hotline: 0123 456 789 hoặc gửi thư tới địa chỉ: MClothingstore@gmail.com</p>
                             </div>
                         </div>
                     </div><!-- /.em-col-main -->

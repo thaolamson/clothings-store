@@ -200,18 +200,21 @@
                                                                                                     class="quickshop-link"
                                                                                                     title="Xem sản phẩm">Xem
                                                                                                     sản phẩm</a>
+                                                                                                <div class="em-btn-addto">
+                                                                                                    <!--product add to cart-->
+                                                                                                    @csrf
+                                                                                                    {{-- @if ($item->quantity > 0)
+                                                                                                <button data-id="{{$item->id}}" type="button" title="Thêm vào giỏ hàng" class="button btn-cart btn-add-to-cart">
+                                                                                                </button>
+                                                                                                @endif --}}
+                                                                                                    <button class="button btn-wishlist btn-add-to-wishlist"
+                                                                                                        data-id="{{ $item->id }}"
+                                                                                                        type="button" title="Yêu thích">
+                                                                                                        <i class="fa fa-heart"
+                                                                                                            style="font-size: 16px; color: #ff0000;"></i>
+                                                                                                    </button>
+                                                                                                </div>
                                                                                             </div>
-
-                                                                                            <div class="em-btn-addto">
-                                                                                                <!--product add to cart-->
-                                                                                                @csrf
-                                                                                                {{-- @if ($item->quantity > 0)
-                                                                                    <button data-id="{{$item->id}}" type="button" title="Thêm vào giỏ hàng" class="button btn-cart btn-add-to-cart">
-                                                                                    </button>
-                                                                                    @endif --}}
-
-                                                                                            </div>
-
                                                                                         </div>
                                                                                     </div><!-- /.product-shop-top -->
 
@@ -267,6 +270,11 @@
                                                                                         <a href="{{ url('/san-pham/' . $item->slug) }}"
                                                                                             class="product-image">
                                                                                             <!--show label product - label extension is required-->
+                                                                                            <ul class="productlabels_icons">
+                                                                                                <li class="label new">
+                                                                                                    <p>Mới</p>
+                                                                                                </li>
+                                                                                            </ul>
                                                                                             <img class="em-alt-hover img-responsive em-lazy-loaded"
                                                                                                 src="{{ asset('images/' . $item->image) }}"
                                                                                                 alt="{{ $item->name }}"
@@ -293,7 +301,11 @@
                                                                                     <button data-id="{{$item->id}}" type="button" title="Thêm vào giỏ hàng" class="button btn-cart btn-add-to-cart">
                                                                                     </button>
                                                                                     @endif --}}
-
+                                                                                                <button class="button btn-wishlist btn-add-to-wishlist"
+                                                                                                    data-id="{{ $item->id }}"
+                                                                                                    type="button" title="Yêu thích">
+                                                                                                    <i class="fa fa-heart" style="font-size: 16px; color: #ff0000;"></i>
+                                                                                                </button>
                                                                                             </div>
 
                                                                                         </div>

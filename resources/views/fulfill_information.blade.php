@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-   	Cập nhật thông tin - HQ Store
+   	Cập nhật thông tin - MClothing
 @endsection
 
 @section('js')

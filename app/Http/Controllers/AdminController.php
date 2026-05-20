@@ -228,6 +228,11 @@ class AdminController extends Controller
 			}
 		}
 
+		// Tính lợi nhuận = Doanh thu - Giá nhập
+		for ($i = 0; $i < count($month); $i++) {
+			$profit_month[$i] = $sum_money_sale_month[$i] - $sum_money_prime_month[$i];
+		}
+
 		return view(
 			'admin.chart',
 			compact(
@@ -247,7 +252,8 @@ class AdminController extends Controller
 				'transactions_success_month',
 				'register_month',
 				'sum_money_prime_month',
-				'sum_money_sale_month'
+				'sum_money_sale_month',
+				'profit_month'
 			)
 		);
 	}

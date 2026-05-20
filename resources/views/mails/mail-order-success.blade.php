@@ -57,6 +57,26 @@
             @endforeach
         </tbody>
     </table> 
+    
+    @if(isset($transaction))
+    <table style="width: 50%; float: right; border: none;">
+        <tr>
+            <td style="text-align: left; border: none;"><strong>Tạm tính:</strong></td>
+            <td style="text-align: right; border: none;">{{number_format(($transaction->amount + $transaction->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+        </tr>
+        @if($transaction->score_awards > 0)
+        <tr>
+            <td style="text-align: left; border: none; color: #ff0000;"><strong>Giảm giá điểm:</strong></td>
+            <td style="text-align: right; border: none; color: #ff0000;">- {{number_format($transaction->score_awards*1000 ,0 ,'.' ,'.')}} VND</td>
+        </tr>
+        @endif
+        <tr>
+            <td style="text-align: left; border: none; border-top: 1px solid #ddd;"><strong>Tổng thanh toán:</strong></td>
+            <td style="text-align: right; border: none; border-top: 1px solid #ddd; font-size: 1.2em; color: #ff0202;"><strong>{{number_format($transaction->amount*1000 ,0 ,'.' ,'.')}} VND</strong></td>
+        </tr>
+    </table>
+    <div style="clear: both;"></div>
+    @endif
 
     <p>Bạn có thể biết thêm chi tiết về đơn đặt hàng của mình bằng cách đăng nhập vào trang web của chúng tôi.</p>
     
@@ -64,6 +84,6 @@
 
     <p>Regards,</p>
     <br>
-    <p>HQ Store</p>
+    <p>MClothing</p>
 </body>
 </html>

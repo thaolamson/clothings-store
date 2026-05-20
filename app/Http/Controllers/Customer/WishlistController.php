@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
 use App\Models\Product;
-use App\Wishlist;
+use App\Models\Wishlist;
 use UserHistory;
 
 use Illuminate\Support\Facades\DB;
@@ -16,24 +16,15 @@ class WishlistController extends Controller
     public function index()
     {
         $customer_id = Auth::user()->id;
-        if ($customer_id) {
-            $wishlists = DB::table('wishlists')
-                ->select(
-                    'wishlists.id',
-                    'products.id as product_id',
-                    'products.image',
-                    'products.name',
-                    'products.slug',
-                    'products.code',
-                    'products.price',
-                    'products.price_sale',
-                    'products.quantity'
-                )
-                ->join('products', 'wishlists.product_id', '=', 'products.id')
-                ->where('wishlists.customer_id', '=', $customer_id)
-                ->where('products.status', '=', 1)
-                ->orderBy('wishlists.created_at', 'desc')
+     if ($customer_id) {
+            $wishlists = Wishlist::with('product') // Lấy kèm thông tin sản phẩm
+                ->where('customer_id', $customer_id)
+                ->whereHas('product', function($query) {
+                    $query->where('status', 1); // Chỉ lấy sản phẩm còn hoạt động
+                })
+                ->orderBy('created_at', 'desc')
                 ->paginate(5);
+                
             return view('wishlist', ['wishlists' => $wishlists]);
         }
     }
@@ -59,11 +50,17 @@ class WishlistController extends Controller
         return response()->json(['is' => 'notlogged']);
     }
 
-    public function delete($id)
+   public function delete($id)
     {
         $customer_id = Auth::user()->id;
         if ($customer_id && $id) {
             $wishlist = Wishlist::where('id', $id)->where('customer_id', $customer_id)->delete();
+            
+            // Thêm đoạn phản hồi này:
+            if ($wishlist) {
+                return response()->json(['is' => 'success']);
+            }
         }
+        return response()->json(['is' => 'unsuccess']);
     }
 }

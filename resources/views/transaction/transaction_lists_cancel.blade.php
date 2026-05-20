@@ -44,13 +44,13 @@ Cancel Transactions
               </td>
               <td class="col-sm-2" style="text-align : center;">{{$value->created_at}}</td>
 
-              <td class="col-sm-2" style="text-align : center;">{{number_format(($value->amount+$value->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+              <td class="col-sm-2" style="text-align : center;">{{number_format($value->amount*1000 ,0 ,'.' ,'.')}} VND</td>
               <td class="col-sm-2" style="text-align : center;">
                 {{$value->manager}}
               </td>
               <td class="col-sm-1" style="text-align : center;">
                 @if($value->status == 3)
-                <button data-id="{{$value->id}}" type="button" class="btn btn-danger btn-note">
+                <button data-id="{{$value->id}}" type="button" class="btn {{ $value->is_pay == 2 ? 'btn-success' : 'btn-danger' }} btn-note">
                   Note
                 </button>
                 @endif

@@ -21,14 +21,14 @@ use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
-    // posts list
+    // danh sách bài viết
     public function index()
     {
-        $posts = Post::orderBy('created_at', 'desc')->paginate(8);;
+        $posts = Post::orderBy('created_at', 'desc')->paginate(8);;  // Phân trang ds bài viết là 8
         return view('posts_list', compact('posts'));
     }
 
-    // post topic
+    // đăng chủ đề
     public function postTopic($slug)
     {
         $category = DB::table('post_categories')
@@ -48,13 +48,14 @@ class HomeController extends Controller
         return view('404');
     }
 
-    // post detail
+    // chi tiết bài đăng
     public function postDetail($slug)
     {
         $post_key = 'post' . $slug;
         $current_time = time();
         if (Session::has($post_key)) {
-            if ($current_time - Session::get($post_key) > 1800) {
+            if ($current_time - Session::get($post_key) > 1800) { // điều kiện sau 30 phút/ 1 view
+                // view_count bài viết
                 Post::where('slug', $slug)->firstOrFail()->increment('view_count');
                 Session::put(
                     [
@@ -80,7 +81,7 @@ class HomeController extends Controller
         }
     }
 
-    // posts - tag
+    // Thẻ bài viết
     public function postTag($slug)
     {
         $tag = Tag::where('slug', $slug)->first();
@@ -100,14 +101,16 @@ class HomeController extends Controller
         return view('404');
     }
 
-    // product detail
+    // Chi tiết sản phẩm
     public function productDetail($slug)
     {
         $product_key = 'product' . $slug;
 
         $current_time = time();
         if (Session::has($product_key)) {
-            if ($current_time - Session::get($product_key) > 1800) {
+            if ($current_time - Session::get($product_key) > 1800) { // điều kiện để tăng view là sau 30 phút/ 1 lượt view
+
+                // hàm tăng view_count của sản phẩm ( để biết sản phẩm quan tâm nhiều nhất)
                 Product::where('slug', $slug)->firstOrFail()->increment('view_count');
                 Session::put(
                     [
@@ -192,25 +195,32 @@ class HomeController extends Controller
             ->where("product_sizes.product_id", "=", $product->id)
             ->get();
 
-            if ($product->product_category_id == 1) {
-                $suggest_products = Product::where('product_category_id', 1)
-                    ->where('id', '!=', $product->id)->where('status', 1)->get();
-            } elseif ($product->product_category_id == 2) {
-                $suggest_products = Product::where('product_category_id', 2)
-                    ->where('id', '!=', $product->id)->where('status', 1)->get();
-            } elseif ($product->product_category_id == 3) {
-                $suggest_products = Product::where('product_category_id', 3)
-                    ->where('id', '!=', $product->id)->where('status', 1)->get();
-            } elseif ($product->product_category_id == 4) {
-                $suggest_products = Product::where('product_category_id', 4)
-                    ->where('id', '!=', $product->id)->where('status', 1)->get();
-            }
-
+         
+                if ($product->product_category_id == 1) {
+                    $suggest_products = Product::where('product_category_id', 1)
+                        ->where('id', '!=', $product->id)->where('status', 1)->get();
+                } elseif ($product->product_category_id == 2) {
+                    $suggest_products = Product::where('product_category_id', 2)
+                        ->where('id', '!=', $product->id)->where('status', 1)->get();
+                } elseif ($product->product_category_id == 3) {
+                    $suggest_products = Product::where('product_category_id', 3)
+                        ->where('id', '!=', $product->id)->where('status', 1)->get();
+                } elseif ($product->product_category_id == 4) {
+                    $suggest_products = Product::where('product_category_id', 4)
+                        ->where('id', '!=', $product->id)->where('status', 1)->get();
+                }
+           
+            /*
+              $suggest_products = Product::where('product_category_id', $product->product_category_id)
+                ->where('id', '!=', $product->id)
+                ->where('status', 1)
+                ->get();
+            */
             return view('product_detail', compact('product', 'related_products', 'suggest_products', 'colors', 'sizes'));
         }
     }
 
-    // email subcribe
+    // Đăng ký email
     public function subscribe(Request $request)
     {
         $validator = Validator::make(

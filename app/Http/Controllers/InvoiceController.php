@@ -11,8 +11,8 @@ class InvoiceController extends Controller
 {
     public function export(Request $request)
     {
-        $from = $request->input('from_date');
-        $to = $request->input('to_date');
+        $from = $request->input('from_date') ?: date('Y-m-d');
+        $to = $request->input('to_date') ?: date('Y-m-d');
         $type = $request->input('type'); // 'day' hoặc 'month'
 
         if ($type == 'month') {

@@ -15,16 +15,18 @@ class MailOrderSuccess extends Mailable
     
     public $order = [];
     public $name = [];
+    public $transaction = null;
 
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($orderOk, $customerName)
+    public function __construct($orderOk, $customerName, $transaction = null)
     {
         $this->order = $orderOk;
         $this->name = $customerName;
+        $this->transaction = $transaction;
     }
 
     /**

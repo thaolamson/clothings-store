@@ -1,7 +1,7 @@
 @extends('layouts.master_admin')
 
 @section('controll')
-Shipment transactions
+Đơn hàng đang giao
 @endsection
 
 @section('content')
@@ -44,7 +44,7 @@ Shipment transactions
               </td>
               <td class="col-sm-2" style="text-align : center;">{{$value->created_at}}</td>
 
-              <td class="col-sm-2" style="text-align : center;">{{number_format(($value->amount+$value->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+              <td class="col-sm-2" style="text-align : center;">{{number_format($value->amount*1000 ,0 ,'.' ,'.')}} VND</td>
               <td class="col-sm-2" style="text-align : center;">
                 {{$value->manager}}
               </td>

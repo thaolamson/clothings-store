@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-Phương thức vận chuyển - HQ Store
+Phương thức vận chuyển - MClothing
 @endsection
 
 @section('css')
@@ -22,17 +22,17 @@ Phương thức vận chuyển - HQ Store
                             <div class="" style="text-align : justify; padding: 10px 10px; line-height : 30px;">
                                 <p><strong>PHƯƠNG THỨC VẬN CHUYỂN</strong></p>
 
-                                <p>Hiện nay, HQ Store chỉ hỗ trợ giao hàng các đơn hàng trong Hà Nội có giá trị từ 100.000đ trở lên và các đơn hàng ngoại tỉnh có giá trị từ 300.000đ trở lên.</p>
+                                <p>Tất cả đơn hàng chúng tôi sẽ gửi qua GIAO HÀNG TIẾT KIỆM </p>
 
-                                <p>1. Các đơn hàng của quý khách sẽ được Nhân viên tư vấn liên hệ lại để tư vấn cho quý khách. Sau khi tư vấn và xác nhận, đơn hàng sẽ được nhân viên giao hàng giao đến nơi quý khách đặt hàng.</p>
+                                <p>Hiện nay, MClothing miễn phí vận chuyển cho tất cả các đơn hàng trên toàn quốc, không giới hạn số lượng hay giá trị sản phẩm. </p>
 
-                                <p>Với các đơn hàng được đặt trong thời gian làm việc từ 8h đến 5h chiều, đơn hàng sẽ được giao trong ngày. </p>
+                                <p>Chúng tôi luôn nỗ lực mang đến dịch vụ giao hàng nhanh chóng, an toàn và đúng thời gian để khách hàng yên tâm mua sắm. </p>
 
-                                <p>Với các đơn hàng được đặt sau 5 giờ chiều, đơn hàng sẽ được giao trong ngày hôm sau.</p>
+                                <p>Mọi sản phẩm đều được kiểm tra kỹ lưỡng trước khi đóng gói nhằm đảm bảo chất lượng tốt nhất khi đến tay khách hàng. </p>
 
-                                <p>2. Cước phí giao hàng được tính như sau:</p>
+                                <p>Hỗ trợ đổi trả linh hoạt cùng đội ngũ chăm sóc khách hàng tận tình giúp bạn có trải nghiệm mua sắm tiện lợi và hài lòng hơn.</p>
 
-                                <p>- Phí giao hàng được tính theo khoảng cách địa lý và sẽ được nhân viên nhà thuốc báo lại sau khi nhận được đơn đặt hàng.</p>
+                            
                             </div>
                         </div>
                     </div><!-- /.em-col-main -->

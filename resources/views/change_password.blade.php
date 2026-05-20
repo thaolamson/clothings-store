@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-Đổi mật khẩu - HQ Store
+Đổi mật khẩu - MClothing
 @endsection
 
 @section('js')
@@ -83,6 +83,10 @@
 												<a class="em-menu-link" href="{{ url('/transaction/history/'.Auth::user()->id) }}" id="link-transaction-history"> <span> Lịch sử đặt hàng </span> </a>
 											</li><!-- /.menu-item-link -->
 
+											<li class="menu-item-link menu-item-depth-0 fa fa-heart">
+												<a class="em-menu-link" href="{{ url('/wishlist') }}" id="link-wishlist"> <span> Sản phẩm yêu thích </span> </a>
+											</li><!-- /.menu-item-link -->
+
 											<li class="menu-item-link menu-item-depth-0 fa fa-recycle">
 												<a class="em-menu-link" href="{{ url('/change/password') }}" id="link-change-password">
 													<span style="color : #ffffff; border-color: #fdbd8d; background-color: #000000;"> Đổi mật khẩu </span> </a>
@@ -145,21 +149,14 @@
 					});
 				}
 				if (response.is === 'success') {
-					$(".success-mesage").find("ul").html('');
-					$(".success-mesage").css('display', 'block');
-					$(".error-mesage").css('display', 'none');
-					$(".unsuccess-mesage").css('display', 'none');
-
-					$(".success-mesage").find("ul").append('<li><i class="fa fa-check"></i> ' + response.complete + '</li>');
-
-					window.scroll({
-						top: 0,
-						behavior: 'smooth'
-					});
-
-					setTimeout(function() {
+					swal({
+						title: "Thành công!",
+						text: response.complete,
+						icon: "success",
+						button: "Đăng nhập lại",
+					}).then(() => {
 						window.location.href = "/";
-					}, 800);
+					});
 				}
 				if (response.is === 'unsuccess') {
 					$(".unsuccess-mesage").find("ul").html('');

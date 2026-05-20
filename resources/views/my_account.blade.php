@@ -139,6 +139,10 @@ Thông tin tài khoản - MClothing
 											<a class="em-menu-link" href="{{ url('/transaction/history/'.Auth::user()->id) }}" id="link-transaction-history"> <span> Lịch sử đặt hàng </span> </a>
 										</li><!-- /.menu-item-link -->
 
+										<li class="menu-item-link menu-item-depth-0 fa fa-heart">
+											<a class="em-menu-link" href="{{ url('/wishlist') }}" id="link-wishlist"> <span> Sản phẩm yêu thích </span> </a>
+										</li><!-- /.menu-item-link -->
+
 										<li class="menu-item-link menu-item-depth-0 fa fa-recycle">
 											<a class="em-menu-link" href="{{ url('/change/password') }}" id="link-change-password"> <span> Đổi mật khẩu </span> </a>
 										</li><!-- /.menu-item-link -->

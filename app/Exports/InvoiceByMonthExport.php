@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 
+// xuất hóa đơn theo tháng
+
 class InvoiceByMonthExport implements FromCollection, WithHeadings
 {
     protected $from, $to;
@@ -24,7 +26,9 @@ class InvoiceByMonthExport implements FromCollection, WithHeadings
                 DB::raw('COUNT(*) as total_invoices'),
                 DB::raw('SUM(amount) as total_amount')
             )
-            ->whereBetween('created_at', [$this->from, $this->to])
+            ->whereDate('created_at', '>=', $this->from)
+            ->whereDate('created_at', '<=', $this->to)
+            ->where('status', 2)
             ->groupBy(DB::raw('DATE_FORMAT(created_at, "%Y-%m")'))
             ->orderBy('month')
             ->get()

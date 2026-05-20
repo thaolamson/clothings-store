@@ -13,26 +13,13 @@ use Illuminate\Support\MessageBag;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 
-class LoginController extends Controller
-{
-
-    /*
-    |--------------------------------------------------------------------------
-    | Login Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
-
+class LoginController extends Controller{
     use AuthenticatesUsers;
 
     protected $redirectTo = '/admin/user/customer';
 
     /**
-     * Where to redirect users after login.
+     * Admin chưa login mới được vào trang login.
      *
      * @var string
      */
@@ -41,12 +28,12 @@ class LoginController extends Controller
         $this->middleware('guest:admin')->except('showLoginForm','logoutAdmin','postLoginAdmin', 'getChangePassword', 'changePassword');
     }
     /**
-     * Create a new controller instance.
+     *
      *
      * @return void
      */
     /**
-     * get login admin
+     * lấy form nhập thông tin để đăng nhập admin
      */
     public function showLoginForm()
     {
@@ -54,7 +41,7 @@ class LoginController extends Controller
     }
 
     /**
-     * login admin
+     * xử lý đăng nhập admin
      */
     public function postLoginAdmin( Request $request ){
 
@@ -88,15 +75,19 @@ class LoginController extends Controller
         }
     }
 
+    
+    // đăng xuất admin
     public function logoutAdmin() {
         Auth::guard('admin')->logout();
         return redirect('admin/login');
     }
 
+    // lấy form đối mật khẩu admin
     public function getChangePassword(){
         return view('admin.change_password');
     }
 
+    // đổi mật khẩu admin
     public function changePassword( Request $request ){
         $validator = Validator::make($request->all(), [
             'old_pass'=>'required',

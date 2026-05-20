@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-Chi tiết đơn hàng - HQ Store
+Chi tiết đơn hàng - MClothing
 @endsection
 
 @section('home')
@@ -15,6 +15,12 @@ Chi tiết đơn hàng - HQ Store
                 <div class="row">
                     <div class="col-sm-18 col-sm-push-6 em-col-main clearfix">
                         @if(isset($order_detail))
+                            @if(isset($order) && $order->status == 3)
+                                <div class="alert {{ $order->is_pay == 2 ? 'alert-success' : 'alert-danger' }}" style="margin-bottom: 20px; {{ $order->is_pay == 2 ? 'background-color: #dff0d8; border-color: #d6e9c6; color: #3c763d;' : 'background-color: #fce4e4; border-color: #f4c2c2; color: #cc0000;' }} border-radius: 5px;">
+                                    <h4 style="margin-top: 0;"><i class="fa {{ $order->is_pay == 2 ? 'fa-check-circle' : 'fa-info-circle' }}"></i> {{ $order->is_pay == 2 ? 'Đơn hàng đã được hoàn tiền' : 'Đơn hàng đã bị hủy' }}</h4>
+                                    <p><strong>Lý do từ cửa hàng:</strong> {{ $order->notes ? $order->notes : 'Không có lý do cụ thể.' }}</p>
+                                </div>
+                            @endif
                         <div>
                             <form id="wishlist-view-form">
                                 @csrf
@@ -94,8 +100,31 @@ Chi tiết đơn hàng - HQ Store
                                 </fieldset>
                             </form>
                         </div>
+
+                        @if(isset($order))
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-sm-12 col-sm-push-12">
+                                <table class="table">
+                                    <tr>
+                                        <th style="text-align: left;">Tạm tính:</th>
+                                        <td style="text-align: right;">{{number_format(($order->amount + $order->score_awards)*1000 ,0 ,'.' ,'.')}} VND</td>
+                                    </tr>
+                                    @if($order->score_awards > 0)
+                                    <tr>
+                                        <th style="text-align: left; color: #f40303;">Chiết khấu điểm:</th>
+                                        <td style="text-align: right; color: #f40303;">- {{number_format($order->score_awards*1000 ,0 ,'.' ,'.')}} VND</td>
+                                    </tr>
+                                    @endif
+                                    <tr>
+                                        <th style="text-align: left; font-size: 16px;">Tổng thanh toán:</th>
+                                        <td style="text-align: right; font-size: 16px; color: #f40303; font-weight: bold;">{{number_format($order->amount*1000 ,0 ,'.' ,'.')}} VND</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        @endif
                         <div style="text-align: center;">
-                            {!! urldecode($order_detail->appends(request()->query())->links('vendor.pagination.default')); !!}
+                            {!! urldecode($order_detail->appends(request()->query())->links('vendor.pagination.default')) !!}
                         </div>
                         @endif
                         <div class="buttons-set right" style="margin-top : 20px; margin-bottom : 20px;">
@@ -124,6 +153,10 @@ Chi tiết đơn hàng - HQ Store
                                             <li class="menu-item-link menu-item-depth-0 fa fa-shopping-cart">
                                                 <a class="em-menu-link" href="{{ url('/transaction/history/'.Auth::user()->id) }}" id="link-transaction-history">
                                                     <span style="color : #ffffff; border-color: #fdbd8d; background-color: #000000;"> Lịch sử đặt hàng </span> </a>
+                                            </li><!-- /.menu-item-link -->
+
+                                            <li class="menu-item-link menu-item-depth-0 fa fa-heart">
+                                                <a class="em-menu-link" href="{{ url('/wishlist') }}" id="link-wishlist"> <span> Sản phẩm yêu thích </span> </a>
                                             </li><!-- /.menu-item-link -->
 
                                             <li class="menu-item-link menu-item-depth-0 fa fa-recycle">

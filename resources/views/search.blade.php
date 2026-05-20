@@ -115,6 +115,11 @@
                                                 <button data-id="{{$item->id}}" type="button" title="Thêm vào giỏ hàng" class="button btn-cart btn-add-to-cart" >
                                                 </button>
                                                 @endif --}}
+                                                <button class="button btn-wishlist btn-add-to-wishlist"
+                                                    data-id="{{ $item->id }}" type="button"
+                                                    title="Yêu thích">
+                                                    <i class="fa fa-heart" style="font-size: 16px; color: #ff0000;"></i>
+                                                </button>
                                             </div>
                                         </div>
                                     </div><!-- /.product-shop-top -->
@@ -150,6 +155,11 @@
                                         
                                         <a href="{{ url('/san-pham/'.$item->slug) }}" title="" class="product-image" id="link-result-search-product">
                                             <!--show label product - label extension is required-->
+                                            <ul class="productlabels_icons">
+                                                <li class="label new">
+                                                    <p>Mới</p>
+                                                </li>
+                                            </ul>
                                             <img style="" class="em-alt-hover img-responsive em-lazy-loaded" src="{{asset('images/'.$item->image)}}" alt="{{$item->name}}" style="width: 100%;">
 
                                             <img class="img-responsive em-alt-org em-lazy-loaded" src="{{asset('images/'.$item->image)}}" alt="{{$item->name}}" style="width: 100%;">
@@ -166,7 +176,11 @@
                                                 <button data-id="{{$item->id}}" type="button" title="Thêm vào giỏ hàng" class="button btn-cart btn-add-to-cart" >
                                                 </button>
                                                 @endif --}}
-
+                                                <button class="button btn-wishlist btn-add-to-wishlist"
+                                                    data-id="{{ $item->id }}" type="button"
+                                                    title="Yêu thích">
+                                                    <i class="fa fa-heart" style="font-size: 16px; color: #ff0000;"></i>
+                                                </button>
                                             </div>
                                         </div>
                                     </div><!-- /.product-shop-top -->

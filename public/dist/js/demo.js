@@ -11,7 +11,7 @@ $(function () {
      * Get access to plugins
      */
     const skinValue = get('skin');
-    if(!skinValue){
+    if (!skinValue) {
         store('skin', 'skin-black-light')
     }
 
@@ -20,7 +20,7 @@ $(function () {
     var $pushMenu = $('[data-toggle="push-menu"]').data('lte.pushmenu')
     var $controlSidebar = $('[data-toggle="control-sidebar"]').data('lte.controlsidebar')
     var $layout = $('body').data('lte.layout')
-    $(window).on('load', function() {
+    $(window).on('load', function () {
         // Reinitialize variables on load
         $pushMenu = $('[data-toggle="push-menu"]').data('lte.pushmenu')
         $controlSidebar = $('[data-toggle="control-sidebar"]').data('lte.controlsidebar')
@@ -177,7 +177,7 @@ $(function () {
     })
 
     // Create the tab button
-    var $tabButton = $('<li />', {'class': 'active'})
+    var $tabButton = $('<li />', { 'class': 'active' })
         .html('<a href=\'#control-sidebar-theme-demo-options-tab\' data-toggle=\'tab\'>'
             + '<i class="fa fa-wrench"></i>'
             + '</a>')
@@ -193,160 +193,160 @@ $(function () {
     // Layout options
     $demoSettings.append(
         '<h4 class="control-sidebar-heading">'
-        + 'Layout Options'
+        + 'Tùy chọn bố cục'
         + '</h4>'
         // Fixed layout
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-layout="fixed"class="pull-right"/> '
-        + 'Fixed layout'
+        + 'Bố cục cố định'
         + '</label>'
-        + '<p>Activate the fixed layout. You can\'t use fixed and boxed layouts together</p>'
+        + '<p>Kích hoạt bố cục cố định. Bạn không thể sử dụng bố cục cố định và đóng khung cùng nhau</p>'
         + '</div>'
         // Boxed layout
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-layout="layout-boxed" class="pull-right"/> '
-        + 'Boxed Layout'
+        + 'Bố cục dạng hộp'
         + '</label>'
-        + '<p>Activate the boxed layout</p>'
+        + '<p>Kích hoạt bố cục dạng hộp</p>'
         + '</div>'
         // Sidebar Toggle
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-layout="sidebar-collapse"class="pull-right"/> '
-        + 'Toggle Sidebar'
+        + 'Ẩn/Hiện thanh bên'
         + '</label>'
-        + '<p>Toggle the left sidebar\'s state (open or collapse)</p>'
+        + '<p>Thay đổi trạng thái của thanh bên trái (mở hoặc thu nhỏ)</p>'
         + '</div>'
         // Sidebar mini expand on hover toggle
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-enable="expandOnHover"class="pull-right"/> '
-        + 'Sidebar Expand on Hover'
+        + 'Mở rộng khi di chuột'
         + '</label>'
-        + '<p>Let the sidebar mini expand on hover</p>'
+        + '<p>Cho phép thanh bên mở rộng khi di chuột vào</p>'
         + '</div>'
         // Control Sidebar Toggle
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-controlsidebar="control-sidebar-open"class="pull-right"/> '
-        + 'Toggle Right Sidebar Slide'
+        + 'Bật/Tắt hiệu ứng trượt'
         + '</label>'
-        + '<p>Toggle between slide over content and push content effects</p>'
+        + '<p>Chuyển đổi giữa hiệu ứng trượt đè lên nội dung hoặc đẩy nội dung</p>'
         + '</div>'
         // Control Sidebar Skin Toggle
         + '<div class="form-group">'
         + '<label class="control-sidebar-subheading">'
         + '<input type="checkbox"data-sidebarskin="toggle"class="pull-right"/> '
-        + 'Toggle Right Sidebar Skin'
+        + 'Đổi phông nền thanh bên'
         + '</label>'
-        + '<p>Toggle between dark and light skins for the right sidebar</p>'
+        + '<p>Chuyển đổi giữa giao diện sáng và tối cho thanh bên phải</p>'
         + '</div>'
     )
-    var $skinsList = $('<ul />', {'class': 'list-unstyled clearfix'})
+    var $skinsList = $('<ul />', { 'class': 'list-unstyled clearfix' })
 
     // Dark sidebar skins
     var $skinBlue =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-blue" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px; background: #367fa9"></span><span class="bg-light-blue" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222d32"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Blue</p>')
+                + '<p class="text-center no-margin">Xanh dương</p>')
     $skinsList.append($skinBlue)
     var $skinBlack =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-black" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div style="box-shadow: 0 0 2px rgba(0,0,0,0.1)" class="clearfix"><span style="display:block; width: 20%; float: left; height: 7px; background: #fefefe"></span><span style="display:block; width: 80%; float: left; height: 7px; background: #fefefe"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Black</p>')
+                + '<p class="text-center no-margin">Đen</p>')
     $skinsList.append($skinBlack)
     var $skinPurple =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-purple" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-purple-active"></span><span class="bg-purple" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222d32"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Purple</p>')
+                + '<p class="text-center no-margin">Tím</p>')
     $skinsList.append($skinPurple)
     var $skinGreen =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-green" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-green-active"></span><span class="bg-green" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222d32"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Green</p>')
+                + '<p class="text-center no-margin">Xanh lá</p>')
     $skinsList.append($skinGreen)
     var $skinRed =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-red" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-red-active"></span><span class="bg-red" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222d32"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Red</p>')
+                + '<p class="text-center no-margin">Đỏ</p>')
     $skinsList.append($skinRed)
     var $skinYellow =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-yellow" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-yellow-active"></span><span class="bg-yellow" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #222d32"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin">Yellow</p>')
+                + '<p class="text-center no-margin">Vàng</p>')
     $skinsList.append($skinYellow)
 
     // Light sidebar skins
     var $skinBlueLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-blue-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px; background: #367fa9"></span><span class="bg-light-blue" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Blue Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Xanh dương nhạt</p>')
     $skinsList.append($skinBlueLight)
     var $skinBlackLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-black-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div style="box-shadow: 0 0 2px rgba(0,0,0,0.1)" class="clearfix"><span style="display:block; width: 20%; float: left; height: 7px; background: #fefefe"></span><span style="display:block; width: 80%; float: left; height: 7px; background: #fefefe"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Black Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Đen nhạt</p>')
     $skinsList.append($skinBlackLight)
     var $skinPurpleLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-purple-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-purple-active"></span><span class="bg-purple" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Purple Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Tím nhạt</p>')
     $skinsList.append($skinPurpleLight)
     var $skinGreenLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-green-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-green-active"></span><span class="bg-green" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Green Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Xanh lá nhạt</p>')
     $skinsList.append($skinGreenLight)
     var $skinRedLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-red-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-red-active"></span><span class="bg-red" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Red Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Đỏ nhạt</p>')
     $skinsList.append($skinRedLight)
     var $skinYellowLight =
-        $('<li />', {style: 'float:left; width: 33.33333%; padding: 5px;'})
+        $('<li />', { style: 'float:left; width: 33.33333%; padding: 5px;' })
             .append('<a href="javascript:void(0)" data-skin="skin-yellow-light" style="display: block; box-shadow: 0 0 3px rgba(0,0,0,0.4)" class="clearfix full-opacity-hover">'
                 + '<div><span style="display:block; width: 20%; float: left; height: 7px;" class="bg-yellow-active"></span><span class="bg-yellow" style="display:block; width: 80%; float: left; height: 7px;"></span></div>'
                 + '<div><span style="display:block; width: 20%; float: left; height: 20px; background: #f9fafc"></span><span style="display:block; width: 80%; float: left; height: 20px; background: #f4f5f7"></span></div>'
                 + '</a>'
-                + '<p class="text-center no-margin" style="font-size: 12px">Yellow Light</p>')
+                + '<p class="text-center no-margin" style="font-size: 12px">Vàng nhạt</p>')
     $skinsList.append($skinYellowLight)
 
-    $demoSettings.append('<h4 class="control-sidebar-heading">Skins</h4>')
+    $demoSettings.append('<h4 class="control-sidebar-heading">Giao diện</h4>')
     $demoSettings.append($skinsList)
 
     $tabPane.append($demoSettings)

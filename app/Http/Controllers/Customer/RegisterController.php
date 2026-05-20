@@ -29,6 +29,7 @@ class RegisterController extends Controller
         return view('404');
     }
 
+    // đăng ký tài khoản (nhập sđt)
     public function register(Request $request){
         $validator = Validator::make($request->all(), [
             'phone_number' => 'required'
@@ -47,10 +48,10 @@ class RegisterController extends Controller
         if($flag){
             return response()->json(['is' => 'unsuccess', 'uncomplete'=>'Số điện thoại này đã đăng kí.']);
         }
-        // redirect provide account information
         return response()->json(['is' => 'success']);
     }
 
+    // Đăng ký tài khoản ( nhập thông tin cá nhân)
     public function createAccount(Request $request){
         $validator = Validator::make($request->all(), [
             'name'=> 'required|max:50',

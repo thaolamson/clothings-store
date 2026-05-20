@@ -10,8 +10,8 @@ use App\Models\Customer;
 class LogoutController extends Controller
 {
     public function logout()
-    {
-        Auth::logout();
-        return redirect()->intended('/');
+    { 
+        Auth::logout();   // Đăng xuất người dùng
+        return redirect()->intended('/');   // chuyển hướng
     }
 }

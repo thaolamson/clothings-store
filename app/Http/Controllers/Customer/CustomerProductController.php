@@ -16,7 +16,7 @@ class CustomerProductController extends Controller
     {
         // Phân trang sản phẩm phía người dùng ( 20 sản phẩm/ trang)
         $products = Product::where('product_category_id', 1)->where('status', 1)->where('is_main', 1)->orderBy('price_sale')->paginate(20);
-        return view('category_products', ['products' => $products, 'title' => 'HQ Store']);
+        return view('category_products', ['products' => $products, 'title' => 'MClothing']);
     }
 
     // lọc tìm sản phẩm ( giá, thương hiệu, danh mục, sắp xếp)

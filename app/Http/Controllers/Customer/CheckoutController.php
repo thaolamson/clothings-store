@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Customer;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Auth;
 use Redirect;
 use Session;
 use Validator;
@@ -16,10 +17,15 @@ use Mail;
 use App\Mail\MailOrderSuccess;
 use Illuminate\Support\Facades\Config;
 
+// xử lý thanh toán và đặt hàng
 class CheckoutController extends Controller
 {
+    // hiển thị trang thanh toán
     public function index()
     {
+        if (!Auth::check()) {
+            return redirect('/login')->with('error', 'Bạn cần đăng nhập để thanh toán');
+        }
         if (Session::has('cart')) {
             $cart = Session::get('cart');
 
@@ -41,8 +47,8 @@ class CheckoutController extends Controller
                 $data['image'] = $product['image'];
                 $data['price'] = $product['price'];
                 $data['price_sale'] = $product['price_sale'];
-                $data['quantity'] = (int)$product['qty'];
-                $data['size_id'] = (int)$product['size_id'];
+                $data['quantity'] = (int) $product['qty'];
+                $data['size_id'] = (int) $product['size_id'];
 
                 $order = Order::create($data);
             }
@@ -53,7 +59,9 @@ class CheckoutController extends Controller
         return view('checkout');
     }
 
-    public function webhookBack(Request $request){
+    // xử lý callback từ VNPay ( đã thanh toán/ chưa thanh toán )
+    public function webhookBack(Request $request)
+    {
         $payload = $request->all();
         $vnp_SecureHash = $payload['vnp_SecureHash'];
         $inputData = array();
@@ -62,7 +70,7 @@ class CheckoutController extends Controller
                 $inputData[$key] = $value;
             }
         }
-        
+
         unset($inputData['vnp_SecureHash']);
         ksort($inputData);
         $i = 0;
@@ -76,38 +84,66 @@ class CheckoutController extends Controller
             }
         }
 
-        // vnp_Amount=24000000&vnp_BankCode=NCB&vnp_BankTranNo=VNP14522572&vnp_CardType=ATM\
-        // &vnp_OrderInfo=Thanh+toan%3AORD20240720193310KFQ&vnp_PayDate=20240720193953&vnp_ResponseCode=00&vnp_TmnCode=P4AGRLY7
-        // &vnp_TransactionNo=14522572&vnp_TransactionStatus=00&vnp_TxnRef=ORD20240720193310KFQ
         $vnp_HashSecret = config('app.vnp_HashSecret');
         $secureHash = hash_hmac('sha512', $hashData, $vnp_HashSecret);
         $order = Transaction::where('order_id', $payload['vnp_TxnRef'])->first();
 
         if ($secureHash == $vnp_SecureHash) {
-            $transactionData = [
-                'notes' => $payload['vnp_ResponseCode'] == '00' ? 'Giao dịch thành công' : 'Giao dịch không thành công',
-                'is_pay' => $payload['vnp_ResponseCode'] == '00' ? 1 : 0,
-            ];
-            DB::table('transactions')->where('order_id', $order->order_id)->update($transactionData);
-            
-            if ($order->customer_id) {
-                $customer = Customer::find($order->customer_id);
-                if ($customer && $customer->email) {
-                    $orderOk = Order::select('orders.*', 'sizes.name as sizeName', 'colors.name as colorName')
-                    ->join('products', 'products.id', '=', 'orders.product_id')
-                    ->join('colors', 'colors.id', '=', 'products.color_id')
-                    ->join('sizes', 'sizes.id', '=', 'orders.size_id')
-                    ->where('orders.order_id', $order->order_id)->get();
-                    Mail::mailer('smtp')->to($customer->email)->send(new MailOrderSuccess($orderOk, $customer->name));
-                }
-            }
+            if ($payload['vnp_ResponseCode'] == '00') {
+                // Giao dịch thành công
+                $transactionData = [
+                    'notes' => 'Giao dịch thành công',
+                    'is_pay' => 1,
+                ];
+                DB::table('transactions')->where('order_id', $order->order_id)->update($transactionData);
 
-            return redirect('/checkout/order-received/'.$order->order_id);
+                // Xóa giỏ hàng khi thanh toán thành công
+                if (Session::has('cart')) {
+                    Session::forget('cart');
+                }
+
+                if ($order->customer_id) {
+                    $customer = Customer::find($order->customer_id);
+                    if ($customer && $customer->email) {
+                        $orderOk = Order::select('orders.*', 'sizes.name as sizeName', 'colors.name as colorName')
+                            ->join('products', 'products.id', '=', 'orders.product_id')
+                            ->join('colors', 'colors.id', '=', 'products.color_id')
+                            ->join('sizes', 'sizes.id', '=', 'orders.size_id')
+                            ->where('orders.order_id', $order->order_id)->get();
+                        Mail::mailer('smtp')->to($customer->email)->send(new MailOrderSuccess($orderOk, $customer->name, $order));
+                    }
+                }
+
+                return redirect('/checkout/order-received/' . $order->order_id);
+            } else {
+                // Giao dịch thất bại hoặc bị hủy
+                // 1. Hoàn tồn kho
+                $products_order_detail = DB::table('orders')->where('order_id', $order->order_id)->get();
+                foreach ($products_order_detail as $item) {
+                    DB::table('products')->where('id', $item->product_id)->increment('quantity', $item->quantity);
+                }
+
+                // 2. Hoàn điểm thưởng (nếu có)
+                if ($order->customer_id && $order->score_awards > 0) {
+                    DB::table('customers')->where('id', $order->customer_id)->increment('score_awards', $order->score_awards);
+                }
+
+                // 3. Cập nhật trạng thái đơn hàng thành Hủy (status = 3)
+                DB::table('transactions')->where('order_id', $order->order_id)->update([
+                    'status' => 3,
+                    'is_pay' => 0,
+                    'notes' => 'Giao dịch không thành công hoặc bị khách hàng hủy.'
+                ]);
+
+                return redirect('/checkout/payment')->with('error', 'Thanh toán không thành công hoặc bạn đã hủy giao dịch. Vui lòng thử lại!');
+            }
         }
 
-        return view('500');
+        return redirect('/checkout/payment')->with('error', 'Lỗi bảo mật khi xác thực phản hồi từ VNPay. Vui lòng liên hệ hỗ trợ!');
     }
 
+
+    // xử lý đặt hàng
     public function order(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -168,8 +204,10 @@ class CheckoutController extends Controller
             return view('500');
         }
 
-        if (Session::has('cart')) {
-            Session::forget('cart');
+        if ($order->payment_method != 'vnpay') {
+            if (Session::has('cart')) {
+                Session::forget('cart');
+            }
         }
 
         $products_order_detail = DB::table('orders')->where('order_id', $order->order_id)->get();
@@ -186,7 +224,7 @@ class CheckoutController extends Controller
 
         DB::table('orders')->where('order_id', $order->order_id)->update(['status' => 1]);
 
-        if($data['payment_method'] == 'vnpay'){
+        if ($data['payment_method'] == 'vnpay') {
             $vnp_TmnCode = config('app.vnp_TmnCode');
             $vnp_HashSecret = config('app.vnp_HashSecret');
             $vnp_Url = config('app.vnp_Url');
@@ -235,18 +273,23 @@ class CheckoutController extends Controller
                 ->join('sizes', 'sizes.id', '=', 'orders.size_id')
                 ->where('orders.order_id', $order->order_id)->get();
 
-            Mail::mailer('smtp')->to($request->email)->send(new MailOrderSuccess($orderOk, $request->name));
+            Mail::mailer('smtp')->to($request->email)->send(new MailOrderSuccess($orderOk, $request->name, $order));
         }
 
-        return redirect('/checkout/order-received/'.$order->order_id);
+        return redirect('/checkout/order-received/' . $order->order_id);
     }
 
-    public function orderReceived($order_id){
+    // xử lý hiển thị trang đặt hàng thành công
+    public function orderReceived($order_id)
+    {
         $order = Transaction::where('order_id', $order_id)->first();
         $order_detail = Order::where('order_id', $order_id)->where('status', 1)->get();
-        if(isset($order) && isset($order_detail)){
-            return view('order_received', ['success' => 'Đơn hàng của bạn đã được tiếp nhận',
-                                           'order' => $order, 'order_detail' => $order_detail]);
+        if (isset($order) && isset($order_detail)) {
+            return view('order_received', [
+                'success' => 'Đơn hàng của bạn đã được tiếp nhận',
+                'order' => $order,
+                'order_detail' => $order_detail
+            ]);
         }
         return view('404');
     }

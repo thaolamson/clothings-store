@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-    Chi tiết đơn hàng - Pharma Kids
+    Chi tiết đơn hàng - MClothing
 @endsection
 
 @section('home')

@@ -1,7 +1,7 @@
 @extends('layouts.master_home')
 
 @section('title')
-    404 Not Found - HQ Store
+    404 Not Found - MClothing
 @endsection
 
 @section('home')

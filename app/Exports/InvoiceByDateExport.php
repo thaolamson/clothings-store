@@ -18,7 +18,9 @@ class InvoiceByDateExport implements FromCollection, WithHeadings
 
     public function collection()
     {
-        return Transaction::whereBetween('created_at', [$this->from, $this->to])
+        return Transaction::whereDate('created_at', '>=', $this->from)
+            ->whereDate('created_at', '<=', $this->to)
+            ->where('status', 2)
             ->select('id', 'name', 'amount', 'created_at')
             ->orderBy('created_at')
             ->get()
